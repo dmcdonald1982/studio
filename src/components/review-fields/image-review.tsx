@@ -1,16 +1,17 @@
+
+'use client';
+
 import type { ReviewableField } from '@/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import Image from 'next/image';
-import { Info } from 'lucide-react';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import type { FC } from 'react';
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 interface ImageReviewProps {
   fieldData: ReviewableField;
@@ -29,14 +30,27 @@ const ImageReview: FC<ImageReviewProps> = ({
         <h3 className="font-semibold mb-2">Current Value</h3>
         <Card className="flex items-center justify-center p-2 min-h-[150px]">
           {fieldData.current ? (
-            <Image
-              src={fieldData.current}
-              alt="Current Provider Image"
-              width={150}
-              height={150}
-              className="rounded-md object-cover"
-              data-ai-hint="medical professional"
-            />
+            <Dialog>
+              <DialogTrigger asChild>
+                <Image
+                  src={fieldData.current}
+                  alt="Current Provider Image"
+                  width={150}
+                  height={150}
+                  className="rounded-md object-cover cursor-pointer"
+                  data-ai-hint="medical professional"
+                />
+              </DialogTrigger>
+              <DialogContent className="max-w-xl">
+                <Image
+                  src={fieldData.current}
+                  alt="Current Provider Image"
+                  width={500}
+                  height={500}
+                  className="rounded-md object-contain w-full h-full"
+                />
+              </DialogContent>
+            </Dialog>
           ) : (
             <p className="text-muted-foreground text-sm">No current image.</p>
           )}
@@ -66,20 +80,39 @@ const ImageReview: FC<ImageReviewProps> = ({
                       htmlFor={`image-update-${index}`}
                       className="cursor-pointer"
                     >
-                      <Image
-                        src={update.value}
-                        alt={`Proposed image ${index + 1}`}
-                        width={100}
-                        height={100}
-                        className="rounded-md object-cover"
-                         data-ai-hint="medical professional"
-                      />
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Image
+                            src={update.value}
+                            alt={`Proposed image ${index + 1}`}
+                            width={100}
+                            height={100}
+                            className="rounded-md object-cover cursor-pointer"
+                            data-ai-hint="medical professional"
+                          />
+                        </DialogTrigger>
+                        <DialogContent className="max-w-xl">
+                           <Image
+                            src={update.value}
+                            alt={`Proposed image ${index + 1}`}
+                            width={500}
+                            height={500}
+                            className="rounded-md object-contain w-full h-full"
+                          />
+                        </DialogContent>
+                      </Dialog>
                     </Label>
-                     <div className="text-xs text-muted-foreground">
-                        <p><strong>Confidence:</strong> {update.confidence_score}</p>
-                        <p><strong>Source:</strong> {update.source}</p>
-                        <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>
-                      </div>
+                    <div className="text-xs text-muted-foreground">
+                      <p>
+                        <strong>Confidence:</strong> {update.confidence_score}
+                      </p>
+                      <p>
+                        <strong>Source:</strong> {update.source}
+                      </p>
+                      <p className="mt-1">
+                        <strong>Rationale:</strong> {update.rationale}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </Card>
