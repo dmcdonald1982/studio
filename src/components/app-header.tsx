@@ -14,7 +14,7 @@ const AppHeader: FC<AppHeaderProps> = ({ onDownload, onReset, hasData }) => {
       <div className="flex items-center gap-3">
         <Lightbulb className="w-8 h-8 text-accent" />
         <h1 className="text-xl md:text-2xl font-bold text-foreground">
-          DataClarity
+          Intelligent Provider Data Management
         </h1>
       </div>
       {hasData && (
