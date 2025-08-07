@@ -136,6 +136,34 @@ export default function Home() {
     );
   };
 
+  const handleKeywordSelectionAll = (
+    providerId: string,
+    keywordGroupIndex: number,
+    select: boolean
+  ) => {
+    setProviders((prev) =>
+      prev.map((p) => {
+        if (p.provider_id === providerId) {
+          const newProvider = { ...p };
+          const newKeywords = [
+            ...newProvider.data_for_review.searchable_keywords,
+          ];
+          const keywordGroup = { ...newKeywords[keywordGroupIndex] };
+          keywordGroup.proposed_updates = keywordGroup.proposed_updates.map(
+            (u) => ({ ...u, selected: select })
+          );
+          newKeywords[keywordGroupIndex] = keywordGroup;
+          newProvider.data_for_review = {
+            ...newProvider.data_for_review,
+            searchable_keywords: newKeywords,
+          };
+          return newProvider;
+        }
+        return p;
+      })
+    );
+  };
+
   const handleDownload = () => {
     if (providers.length === 0) {
       toast({
@@ -220,6 +248,7 @@ export default function Home() {
                 provider={provider}
                 onSelectionChange={handleSelectionChange}
                 onKeywordToggle={handleKeywordToggle}
+                onKeywordSelectAll={handleKeywordSelectionAll}
               />
             ))}
           </div>

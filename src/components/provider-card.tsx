@@ -30,12 +30,18 @@ interface ProviderCardProps {
     keywordGroupIndex: number,
     updateIndex: number
   ) => void;
+  onKeywordSelectAll: (
+    providerId: string,
+    keywordGroupIndex: number,
+    select: boolean
+  ) => void;
 }
 
 const ProviderCard: FC<ProviderCardProps> = ({
   provider,
   onSelectionChange,
   onKeywordToggle,
+  onKeywordSelectAll,
 }) => {
   return (
     <Card className="overflow-hidden shadow-md">
@@ -110,6 +116,13 @@ const ProviderCard: FC<ProviderCardProps> = ({
                           provider.provider_id,
                           groupIndex,
                           updateIndex
+                        )
+                      }
+                      onSelectAll={(select) =>
+                        onKeywordSelectAll(
+                          provider.provider_id,
+                          groupIndex,
+                          select
                         )
                       }
                     />

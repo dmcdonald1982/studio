@@ -4,16 +4,36 @@ import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
 import type { FC } from 'react';
 import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
 
 interface KeywordsReviewProps {
   fieldData: SearchableKeywordItem;
   onToggle: (updateIndex: number) => void;
+  onSelectAll: (select: boolean) => void;
 }
 
-const KeywordsReview: FC<KeywordsReviewProps> = ({ fieldData, onToggle }) => {
+const KeywordsReview: FC<KeywordsReviewProps> = ({
+  fieldData,
+  onToggle,
+  onSelectAll,
+}) => {
   return (
     <div>
-      <h3 className="font-semibold mb-2">Proposed Keywords</h3>
+      <div className="flex justify-between items-center mb-2">
+        <h3 className="font-semibold">Proposed Keywords</h3>
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={() => onSelectAll(true)}>
+            Select All
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onSelectAll(false)}
+          >
+            Deselect All
+          </Button>
+        </div>
+      </div>
       <Card className="p-4">
         {fieldData.current && (
           <div className="mb-4">
@@ -30,12 +50,12 @@ const KeywordsReview: FC<KeywordsReviewProps> = ({ fieldData, onToggle }) => {
           {fieldData.proposed_updates.map((update, index) => (
             <div key={index} className="flex items-center space-x-2">
               <Checkbox
-                id={`keyword-update-${index}`}
+                id={`keyword-update-${index}-${Math.random()}`}
                 checked={update.selected}
                 onCheckedChange={() => onToggle(index)}
               />
               <Label
-                htmlFor={`keyword-update-${index}`}
+                htmlFor={`keyword-update-${index}-${Math.random()}`}
                 className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
               >
                 {update.value}
