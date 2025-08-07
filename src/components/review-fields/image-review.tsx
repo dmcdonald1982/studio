@@ -71,47 +71,49 @@ const ImageReview: FC<ImageReviewProps> = ({
             {fieldData.proposed_updates.map((update, index) => (
               <Card key={index} className="p-4">
                 <div className="flex items-start gap-4">
-                  <RadioGroupItem
-                    value={String(index)}
-                    id={`image-update-${index}`}
-                  />
+                  <div className="flex items-center h-full">
+                    <RadioGroupItem
+                      value={String(index)}
+                      id={`image-update-${index}`}
+                    />
+                  </div>
                   <div className="flex-1 flex gap-4 items-start">
-                    <Label
-                      htmlFor={`image-update-${index}`}
-                      className="cursor-pointer"
-                    >
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Image
-                            src={update.value}
-                            alt={`Proposed image ${index + 1}`}
-                            width={100}
-                            height={100}
-                            className="rounded-md object-cover cursor-pointer"
-                            data-ai-hint="medical professional"
-                          />
-                        </DialogTrigger>
-                        <DialogContent className="max-w-xl">
-                           <Image
-                            src={update.value}
-                            alt={`Proposed image ${index + 1}`}
-                            width={500}
-                            height={500}
-                            className="rounded-md object-contain w-full h-full"
-                          />
-                        </DialogContent>
-                      </Dialog>
-                    </Label>
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Image
+                          src={update.value}
+                          alt={`Proposed image ${index + 1}`}
+                          width={100}
+                          height={100}
+                          className="rounded-md object-cover cursor-pointer"
+                          data-ai-hint="medical professional"
+                        />
+                      </DialogTrigger>
+                      <DialogContent className="max-w-xl">
+                         <Image
+                          src={update.value}
+                          alt={`Proposed image ${index + 1}`}
+                          width={500}
+                          height={500}
+                          className="rounded-md object-contain w-full h-full"
+                        />
+                      </DialogContent>
+                    </Dialog>
                     <div className="text-xs text-muted-foreground">
-                      <p>
-                        <strong>Confidence:</strong> {update.confidence_score}
-                      </p>
-                      <p>
-                        <strong>Source:</strong> {update.source}
-                      </p>
-                      <p className="mt-1">
-                        <strong>Rationale:</strong> {update.rationale}
-                      </p>
+                      <Label
+                        htmlFor={`image-update-${index}`}
+                        className="cursor-pointer font-normal"
+                      >
+                        <p>
+                          <strong>Confidence:</strong> {update.confidence_score}
+                        </p>
+                        <p>
+                          <strong>Source:</strong> {update.source}
+                        </p>
+                        <p className="mt-1">
+                          <strong>Rationale:</strong> {update.rationale}
+                        </p>
+                      </Label>
                     </div>
                   </div>
                 </div>
