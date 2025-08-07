@@ -1,3 +1,6 @@
+
+'use client';
+
 import type { ProviderWithSelections } from '@/types';
 import {
   Card,
@@ -15,8 +18,10 @@ import {
 import ImageReview from './review-fields/image-review';
 import StatementReview from './review-fields/statement-review';
 import KeywordsReview from './review-fields/keywords-review';
-import { Image, FileText, Tags } from 'lucide-react';
+import { Image, FileText, Tags, ChevronsUpDown, ChevronsDownUp } from 'lucide-react';
 import type { FC } from 'react';
+import { useState } from 'react';
+import { Button } from './ui/button';
 
 interface ProviderCardProps {
   provider: ProviderWithSelections;
@@ -37,22 +42,59 @@ interface ProviderCardProps {
   ) => void;
 }
 
+const ALL_SECTIONS = [
+  'image_url',
+  'professional_statement',
+  'searchable_keywords',
+];
+
 const ProviderCard: FC<ProviderCardProps> = ({
   provider,
   onSelectionChange,
   onKeywordToggle,
   onKeywordSelectAll,
 }) => {
+  const [openSections, setOpenSections] = useState<string[]>([]);
+
+  const handleExpandAll = () => {
+    const availableSections: string[] = [];
+    if (provider.data_for_review.image_url) availableSections.push('image_url');
+    if (provider.data_for_review.professional_statement) availableSections.push('professional_statement');
+    if (provider.data_for_review.searchable_keywords?.length > 0) availableSections.push('searchable_keywords');
+    setOpenSections(availableSections);
+  };
+
+  const handleCollapseAll = () => {
+    setOpenSections([]);
+  };
+
   return (
     <Card className="overflow-hidden shadow-md">
-      <CardHeader className="bg-card-foreground/5">
-        <CardTitle className="text-xl">
-          {provider.first_name} {provider.last_name}
-        </CardTitle>
-        <CardDescription>Provider ID: {provider.provider_id}</CardDescription>
+      <CardHeader className="bg-card-foreground/5 flex-row items-center justify-between">
+        <div>
+          <CardTitle className="text-xl">
+            {provider.first_name} {provider.last_name}
+          </CardTitle>
+          <CardDescription>Provider ID: {provider.provider_id}</CardDescription>
+        </div>
+        <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handleExpandAll}>
+                <ChevronsDownUp className="mr-2 h-4 w-4" />
+                Expand All
+            </Button>
+            <Button variant="outline" size="sm" onClick={handleCollapseAll}>
+                <ChevronsUpDown className="mr-2 h-4 w-4" />
+                Collapse All
+            </Button>
+        </div>
       </CardHeader>
       <CardContent className="p-0">
-        <Accordion type="multiple" className="w-full">
+        <Accordion 
+            type="multiple" 
+            className="w-full"
+            value={openSections}
+            onValueChange={setOpenSections}
+        >
           {provider.data_for_review.image_url && (
             <AccordionItem value="image_url">
               <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-accent/20">
