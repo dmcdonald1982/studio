@@ -46,21 +46,30 @@ const KeywordsReview: FC<KeywordsReviewProps> = ({
             <hr className="my-4" />
           </div>
         )}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {fieldData.proposed_updates.map((update, index) => (
-            <div key={index} className="flex items-center space-x-2">
-              <Checkbox
-                id={`keyword-update-${index}-${Math.random()}`}
-                checked={update.selected}
-                onCheckedChange={() => onToggle(index)}
-              />
-              <Label
-                htmlFor={`keyword-update-${index}-${Math.random()}`}
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
-              >
-                {update.value}
-              </Label>
-            </div>
+            <Card key={index} className="p-3">
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id={`keyword-update-${index}-${Math.random()}`}
+                  checked={update.selected}
+                  onCheckedChange={() => onToggle(index)}
+                />
+                <Label
+                  htmlFor={`keyword-update-${index}-${Math.random()}`}
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                >
+                  {update.value}
+                </Label>
+              </div>
+              {(update.confidence_score || update.source || update.rationale) && (
+                <div className="mt-2 text-xs text-muted-foreground border-t pt-2">
+                    {update.confidence_score && <p><strong>Confidence:</strong> {update.confidence_score}</p>}
+                    {update.source && <p><strong>Source:</strong> {update.source}</p>}
+                    {update.rationale && <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>}
+                 </div>
+              )}
+            </Card>
           ))}
         </div>
         {fieldData.proposed_updates.length === 0 && (

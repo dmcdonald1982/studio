@@ -68,28 +68,12 @@ const StatementReview: FC<StatementReviewProps> = ({
                         dangerouslySetInnerHTML={{ __html: update.value }}
                       />
                     </Label>
+                    <div className="mt-2 text-xs text-muted-foreground border-t pt-2">
+                      <p><strong>Confidence:</strong> {update.confidence_score}</p>
+                      <p><strong>Source:</strong> {update.source}</p>
+                      <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>
+                    </div>
                   </div>
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button className="text-muted-foreground hover:text-foreground">
-                          <Info className="w-4 h-4" />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-xs">
-                        <p>
-                          <strong>Confidence:</strong>{' '}
-                          {update.confidence_score}
-                        </p>
-                        <p>
-                          <strong>Source:</strong> {update.source}
-                        </p>
-                        <p className="mt-2 text-muted-foreground">
-                          {update.rationale}
-                        </p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
                 </div>
               </Card>
             ))}

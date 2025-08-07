@@ -61,7 +61,7 @@ const ImageReview: FC<ImageReviewProps> = ({
                     value={String(index)}
                     id={`image-update-${index}`}
                   />
-                  <div className="flex-1">
+                  <div className="flex-1 flex gap-4 items-start">
                     <Label
                       htmlFor={`image-update-${index}`}
                       className="cursor-pointer"
@@ -75,28 +75,12 @@ const ImageReview: FC<ImageReviewProps> = ({
                          data-ai-hint="medical professional"
                       />
                     </Label>
+                     <div className="text-xs text-muted-foreground">
+                        <p><strong>Confidence:</strong> {update.confidence_score}</p>
+                        <p><strong>Source:</strong> {update.source}</p>
+                        <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>
+                      </div>
                   </div>
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button className="text-muted-foreground hover:text-foreground">
-                          <Info className="w-4 h-4" />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-xs">
-                        <p>
-                          <strong>Confidence:</strong>{' '}
-                          {update.confidence_score}
-                        </p>
-                        <p>
-                          <strong>Source:</strong> {update.source}
-                        </p>
-                        <p className="mt-2 text-muted-foreground">
-                          {update.rationale}
-                        </p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
                 </div>
               </Card>
             ))}
