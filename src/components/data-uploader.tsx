@@ -43,7 +43,7 @@ const DataUploader: FC<DataUploaderProps> = ({ onDataLoad, onUseSampleData }) =>
 
   return (
     <div className="max-w-2xl mx-auto">
-      <Card className="shadow-lg">
+      <Card className="shadow-none border-2">
         <CardHeader>
           <CardTitle className="text-2xl">Load Provider Data</CardTitle>
           <CardDescription>
