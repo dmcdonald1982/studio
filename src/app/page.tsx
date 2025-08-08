@@ -22,6 +22,16 @@ export default function Home() {
 
     return data.map((p) => {
       if (!p.provider_id) throw new Error('Provider is missing provider_id');
+
+      const imageUrlSelection =
+        p.data_for_review.image_url?.proposed_updates?.findIndex(
+          (u) => u.selected
+        ) ?? -1;
+      const professionalStatementSelection =
+        p.data_for_review.professional_statement?.proposed_updates?.findIndex(
+          (u) => u.selected
+        ) ?? -1;
+
       return {
         ...p,
         data_for_review: {
@@ -30,8 +40,10 @@ export default function Home() {
             p.data_for_review.searchable_keywords?.map((kw) => ({
               ...kw,
               proposed_updates:
-                kw.proposed_updates?.map((u) => ({ ...u, selected: false })) ||
-                [],
+                kw.proposed_updates?.map((u) => ({
+                  ...u,
+                  selected: u.selected || false,
+                })) || [],
             })) || [],
           image_url: {
             ...p.data_for_review.image_url,
@@ -49,8 +61,14 @@ export default function Home() {
           },
         },
         selections: {
-          imageUrl: 'no-change',
-          professionalStatement: 'no-change',
+          imageUrl:
+            imageUrlSelection !== -1
+              ? String(imageUrlSelection)
+              : 'no-change',
+          professionalStatement:
+            professionalStatementSelection !== -1
+              ? String(professionalStatementSelection)
+              : 'no-change',
         },
       };
     });
