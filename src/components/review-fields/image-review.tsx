@@ -23,7 +23,7 @@ const ImageReview: FC<ImageReviewProps> = ({
     <div className="grid md:grid-cols-2 gap-6">
       <div>
         <h3 className="font-semibold mb-2">Current Value</h3>
-        <Card className="flex items-center justify-center p-2 min-h-[150px] border-0 shadow-none">
+        <Card className="flex items-center justify-start p-2 min-h-[150px] border-0 shadow-none">
           {fieldData.current ? (
             <ImageWithFallback
               src={fieldData.current}
