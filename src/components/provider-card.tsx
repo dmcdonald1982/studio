@@ -102,7 +102,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
             {isUpdated && (
               <Badge variant="secondary" className="gap-1.5 pl-2">
                 <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
-                Reviewed
+                Updated
               </Badge>
             )}
           </div>

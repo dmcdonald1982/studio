@@ -18,7 +18,7 @@ export default function Home() {
     profileImage: true,
     professionalStatement: true,
     searchableKeywords: true,
-    showReviewed: true,
+    showUpdated: true,
   });
 
   const handleFilterChange = (filter: keyof Filters) => {
@@ -34,11 +34,11 @@ export default function Home() {
   };
 
   const filteredProviders = useMemo(() => {
-    if (filters.showReviewed) {
+    if (filters.showUpdated) {
       return providers;
     }
     return providers.filter((p) => !isProviderUpdated(p));
-  }, [providers, filters.showReviewed]);
+  }, [providers, filters.showUpdated]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -167,7 +167,7 @@ export default function Home() {
       profileImage: true,
       professionalStatement: true,
       searchableKeywords: true,
-      showReviewed: true,
+      showUpdated: true,
     });
   };
 

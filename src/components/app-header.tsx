@@ -51,7 +51,7 @@ const AppHeader: FC<AppHeaderProps> = ({
                 <div className="space-y-2">
                   <h4 className="font-medium leading-none">Global Filters</h4>
                   <p className="text-sm text-muted-foreground">
-                    Show or hide sections and reviewed items.
+                    Show or hide sections and updated items.
                   </p>
                 </div>
                 <div className="grid gap-2">
@@ -92,11 +92,11 @@ const AppHeader: FC<AppHeaderProps> = ({
                 <div className="grid gap-2">
                   <div className="flex items-center space-x-2">
                     <Checkbox
-                      id="showReviewed"
-                      checked={filters.showReviewed}
-                      onCheckedChange={() => onFilterChange('showReviewed')}
+                      id="showUpdated"
+                      checked={filters.showUpdated}
+                      onCheckedChange={() => onFilterChange('showUpdated')}
                     />
-                    <Label htmlFor="showReviewed">Show Reviewed Cards</Label>
+                    <Label htmlFor="showUpdated">Show Updated Cards</Label>
                   </div>
                 </div>
               </div>

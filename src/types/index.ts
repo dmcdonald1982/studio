@@ -103,5 +103,5 @@ export interface Filters {
   profileImage: boolean;
   professionalStatement: boolean;
   searchableKeywords: boolean;
-  showReviewed: boolean;
+  showUpdated: boolean;
 }
