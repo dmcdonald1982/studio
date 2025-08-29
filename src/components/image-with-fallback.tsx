@@ -48,6 +48,7 @@ const ImageWithFallback: FC<ImageWithFallbackProps> = ({
     <Dialog>
       <DialogTrigger asChild>
         <Image
+          unoptimized
           src={src}
           alt={alt}
           width={width}
@@ -59,6 +60,7 @@ const ImageWithFallback: FC<ImageWithFallbackProps> = ({
       </DialogTrigger>
       <DialogContent className={dialogClassName}>
         <Image
+          unoptimized
           src={src}
           alt={alt}
           width={width * 3}
