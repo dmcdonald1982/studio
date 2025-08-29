@@ -28,7 +28,7 @@ const ImageReview: FC<ImageReviewProps> = ({
     <div className="grid md:grid-cols-2 gap-6">
       <div>
         <h3 className="font-semibold mb-2">Current Value</h3>
-        <Card className="flex items-center justify-center p-2 min-h-[150px]">
+        <Card className="flex items-center justify-center p-2 min-h-[150px] border-0 shadow-none">
           {fieldData.current ? (
             <Dialog>
               <DialogTrigger asChild>
@@ -61,7 +61,7 @@ const ImageReview: FC<ImageReviewProps> = ({
         <h3 className="font-semibold mb-2">Proposed Updates</h3>
         <RadioGroup value={selectedValue} onValueChange={onChange}>
           <div className="space-y-4">
-            <Card className="p-4 flex items-center">
+            <Card className="p-4 flex items-center border-0 shadow-none">
               <RadioGroupItem value="no-change" id="no-change-image" />
               <Label htmlFor="no-change-image" className="ml-3 cursor-pointer">
                 No changes
@@ -69,7 +69,7 @@ const ImageReview: FC<ImageReviewProps> = ({
             </Card>
 
             {fieldData.proposed_updates.map((update, index) => (
-              <Card key={index} className="p-4">
+              <Card key={index} className="p-4 border-0 shadow-none">
                 <div className="flex items-start gap-4">
                   <div className="flex items-center h-full">
                     <RadioGroupItem
@@ -77,9 +77,12 @@ const ImageReview: FC<ImageReviewProps> = ({
                       id={`image-update-${index}`}
                     />
                   </div>
-                  <div className="flex-1 flex gap-4 items-start">
+                  <Label
+                    htmlFor={`image-update-${index}`}
+                    className="flex-1 flex gap-4 items-start cursor-pointer"
+                  >
                     <Dialog>
-                      <DialogTrigger asChild>
+                      <DialogTrigger asChild onClick={(e) => e.preventDefault()}>
                         <Image
                           src={update.value}
                           alt={`Proposed image ${index + 1}`}
@@ -99,23 +102,18 @@ const ImageReview: FC<ImageReviewProps> = ({
                         />
                       </DialogContent>
                     </Dialog>
-                    <div className="text-xs text-muted-foreground">
-                      <Label
-                        htmlFor={`image-update-${index}`}
-                        className="cursor-pointer font-normal"
-                      >
+                    <div className="text-xs text-muted-foreground font-normal">
                         <p>
                           <strong>Confidence:</strong> {update.confidence_score}
                         </p>
                         <p>
                           <strong>Source:</strong> {update.source}
                         </p>
-                        <p className="mt-1">
+                        {update.rationale && <p className="mt-1">
                           <strong>Rationale:</strong> {update.rationale}
-                        </p>
-                      </Label>
+                        </p>}
                     </div>
-                  </div>
+                  </Label>
                 </div>
               </Card>
             ))}

@@ -1,7 +1,8 @@
+
 'use client';
 
 import { useState } from 'react';
-import type { Provider, ProviderWithSelections } from '@/types';
+import type { Provider, ProviderWithSelections, InputSchema } from '@/types';
 import AppHeader from '@/components/app-header';
 import DataUploader from '@/components/data-uploader';
 import ProviderCard from '@/components/provider-card';
@@ -14,52 +15,80 @@ export default function Home() {
   const { toast } = useToast();
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
-    const data: Provider[] = JSON.parse(jsonString);
-    // Basic validation
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error('JSON must be a non-empty array.');
+    const data: InputSchema = JSON.parse(jsonString);
+
+    if (
+      !data.data_enrichment_recommendations ||
+      !Array.isArray(data.data_enrichment_recommendations)
+    ) {
+      throw new Error(
+        'Invalid JSON format: "data_enrichment_recommendations" array not found.'
+      );
     }
 
-    return data.map((p) => {
-      if (!p.provider_id) throw new Error('Provider is missing provider_id');
+    return data.data_enrichment_recommendations.map((rec) => {
+      const p = rec.internal_provider_profile;
+      const suggestions = rec.provider_profile_suggestions;
+
+      if (!p.npi) throw new Error('Provider is missing npi');
+
+      const imageSuggestions = suggestions.image_suggestions;
+      const statementSuggestions =
+        suggestions.professional_statement_suggestions;
+      const keywordSuggestions = suggestions.clinical_keyword_suggestions;
+
+      const provider: Provider = {
+        provider_id: p.npi,
+        first_name: p.first_name,
+        last_name: p.last_name,
+        data_for_review: {
+          image_url: {
+            current: imageSuggestions.internal_image_url,
+            proposed_updates: imageSuggestions.suggested_images.map((img) => ({
+              value: img.image_url,
+              confidence_score: img.confidence_score,
+              source: img.data_source_url,
+              rationale: '', // New schema does not have rationale for images
+              selected: img.approved,
+            })),
+          },
+          professional_statement: {
+            current: statementSuggestions.internal_professional_statement,
+            proposed_updates:
+              statementSuggestions.suggested_professional_statements.map(
+                (stmt) => ({
+                  value: stmt.statement,
+                  confidence_score: stmt.confidence_score,
+                  source: stmt.data_source_urls,
+                  rationale: '', // New schema does not have rationale for statements
+                  selected: stmt.approved,
+                })
+              ),
+          },
+          searchable_keywords: keywordSuggestions.map((kw) => ({
+            current: kw.internal_keyword,
+            proposed_updates: kw.suggested_keywords.map((sug) => ({
+              value: sug.keyword,
+              confidence_score: sug.confidence_score,
+              source: sug.data_source_urls,
+              rationale: sug.rationale,
+              selected: sug.approved,
+            })),
+          })),
+        },
+      };
 
       const imageUrlSelection =
-        p.data_for_review.image_url?.proposed_updates?.findIndex(
+        provider.data_for_review.image_url?.proposed_updates?.findIndex(
           (u) => u.selected
         ) ?? -1;
       const professionalStatementSelection =
-        p.data_for_review.professional_statement?.proposed_updates?.findIndex(
+        provider.data_for_review.professional_statement?.proposed_updates?.findIndex(
           (u) => u.selected
         ) ?? -1;
 
       return {
-        ...p,
-        data_for_review: {
-          ...p.data_for_review,
-          searchable_keywords:
-            p.data_for_review.searchable_keywords?.map((kw) => ({
-              ...kw,
-              proposed_updates:
-                kw.proposed_updates?.map((u) => ({
-                  ...u,
-                  selected: u.selected || false,
-                })) || [],
-            })) || [],
-          image_url: {
-            ...p.data_for_review.image_url,
-            proposed_updates:
-              p.data_for_review.image_url?.proposed_updates?.map((u) => ({
-                ...u,
-              })) || [],
-          },
-          professional_statement: {
-            ...p.data_for_review.professional_statement,
-            proposed_updates:
-              p.data_for_review.professional_statement?.proposed_updates?.map(
-                (u) => ({ ...u })
-              ) || [],
-          },
-        },
+        ...provider,
         selections: {
           imageUrl:
             imageUrlSelection !== -1
@@ -192,41 +221,80 @@ export default function Home() {
       return;
     }
 
-    const outputData: Provider[] = providers.map((pws) => {
+    const recommendations = providers.map((pws) => {
       const { selections, ...providerData } = pws;
 
-      const finalProvider: Provider = {
-        ...providerData,
-        data_for_review: {
-          ...providerData.data_for_review,
-          image_url: {
-            ...providerData.data_for_review.image_url,
-            proposed_updates:
-              providerData.data_for_review.image_url.proposed_updates.map(
-                (update, index) => ({
-                  ...update,
-                  selected: selections.imageUrl === String(index),
-                })
-              ),
-          },
-          professional_statement: {
-            ...providerData.data_for_review.professional_statement,
-            proposed_updates:
+      const approvedImageIndex =
+        selections.imageUrl !== 'no-change'
+          ? parseInt(selections.imageUrl, 10)
+          : -1;
+      const approvedStatementIndex =
+        selections.professionalStatement !== 'no-change'
+          ? parseInt(selections.professionalStatement, 10)
+          : -1;
+
+      return {
+        internal_provider_profile: {
+          first_name: providerData.first_name,
+          middle_name: null, // This info is not in the processed data
+          last_name: providerData.last_name,
+          npi: providerData.provider_id,
+        },
+        provider_profile_suggestions: {
+          professional_statement_suggestions: {
+            internal_professional_statement:
+              providerData.data_for_review.professional_statement.current,
+            suggested_professional_statements:
               providerData.data_for_review.professional_statement.proposed_updates.map(
                 (update, index) => ({
-                  ...update,
-                  selected: selections.professionalStatement === String(index),
+                  statement: update.value,
+                  data_source: 'combined_data',
+                  data_source_urls: Array.isArray(update.source)
+                    ? update.source
+                    : [update.source],
+                  confidence_score: update.confidence_score,
+                  approved: index === approvedStatementIndex,
                 })
               ),
           },
-          // searchable_keywords 'selected' status is already up-to-date in the state
-          searchable_keywords:
-            providerData.data_for_review.searchable_keywords,
+          image_suggestions: {
+            internal_image_url: providerData.data_for_review.image_url.current,
+            suggested_images:
+              providerData.data_for_review.image_url.proposed_updates.map(
+                (update, index) => ({
+                  image_url: update.value,
+                  data_source_url: Array.isArray(update.source)
+                    ? update.source[0]
+                    : update.source,
+                  confidence_score: update.confidence_score,
+                  approved: index === approvedImageIndex,
+                })
+              ),
+          },
+          clinical_keyword_suggestions:
+            providerData.data_for_review.searchable_keywords.map(
+              (keywordGroup) => ({
+                internal_keyword: keywordGroup.current,
+                suggested_keywords: keywordGroup.proposed_updates.map(
+                  (update) => ({
+                    keyword: update.value,
+                    data_source_urls: Array.isArray(update.source)
+                      ? update.source
+                      : [update.source],
+                    confidence_score: update.confidence_score,
+                    rationale: update.rationale,
+                    approved: !!update.selected,
+                  })
+                ),
+              })
+            ),
         },
       };
-
-      return finalProvider;
     });
+
+    const outputData: InputSchema = {
+      data_enrichment_recommendations: recommendations,
+    };
 
     const jsonString = JSON.stringify(outputData, null, 2);
     const blob = new Blob([jsonString], { type: 'application/json' });
@@ -246,7 +314,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background">
       <AppHeader
         onDownload={handleDownload}
         onReset={handleReset}

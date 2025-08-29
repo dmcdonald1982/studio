@@ -1,14 +1,8 @@
+
 import type { ReviewableField } from '@/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent } from '@/components/ui/card';
-import { Info } from 'lucide-react';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+import { Card } from '@/components/ui/card';
 import type { FC } from 'react';
 
 interface StatementReviewProps {
@@ -26,7 +20,7 @@ const StatementReview: FC<StatementReviewProps> = ({
     <div className="grid md:grid-cols-2 gap-6">
       <div>
         <h3 className="font-semibold mb-2">Current Value</h3>
-        <Card className="p-4 min-h-[150px] text-sm prose max-w-none">
+        <Card className="p-4 min-h-[150px] text-sm prose max-w-none border-0 shadow-none">
           {fieldData.current ? (
             <div dangerouslySetInnerHTML={{ __html: fieldData.current }} />
           ) : (
@@ -41,7 +35,7 @@ const StatementReview: FC<StatementReviewProps> = ({
         <h3 className="font-semibold mb-2">Proposed Updates</h3>
         <RadioGroup value={selectedValue} onValueChange={onChange}>
           <div className="space-y-4">
-            <Card className="p-4 flex items-center">
+            <Card className="p-4 flex items-center border-0 shadow-none">
               <RadioGroupItem value="no-change" id="no-change-statement" />
               <Label
                 htmlFor="no-change-statement"
@@ -52,7 +46,7 @@ const StatementReview: FC<StatementReviewProps> = ({
             </Card>
 
             {fieldData.proposed_updates.map((update, index) => (
-              <Card key={index} className="p-4">
+              <Card key={index} className="p-4 border-0 shadow-none">
                 <div className="flex items-start gap-3">
                   <RadioGroupItem
                     value={String(index)}
@@ -70,8 +64,8 @@ const StatementReview: FC<StatementReviewProps> = ({
                     </Label>
                     <div className="mt-2 text-xs text-muted-foreground border-t pt-2">
                       <p><strong>Confidence:</strong> {update.confidence_score}</p>
-                      <p><strong>Source:</strong> {update.source}</p>
-                      <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>
+                      <p><strong>Source:</strong> {Array.isArray(update.source) ? update.source.join(', ') : update.source}</p>
+                       {update.rationale && <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>}
                     </div>
                   </div>
                 </div>

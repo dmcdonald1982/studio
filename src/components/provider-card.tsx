@@ -69,13 +69,13 @@ const ProviderCard: FC<ProviderCardProps> = ({
   };
 
   return (
-    <Card className="overflow-hidden shadow-none border-2">
-      <CardHeader className="bg-secondary/50 flex-row items-center justify-between">
+    <Card className="overflow-hidden shadow-none border">
+      <CardHeader className="bg-card flex-row items-center justify-between">
         <div>
           <CardTitle className="text-xl">
             {provider.first_name} {provider.last_name}
           </CardTitle>
-          <CardDescription>Provider ID: {provider.provider_id}</CardDescription>
+          <CardDescription>NPI: {provider.provider_id}</CardDescription>
         </div>
         <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={toggleExpandCollapseAll}>
@@ -101,8 +101,8 @@ const ProviderCard: FC<ProviderCardProps> = ({
             onValueChange={setOpenSections}
         >
           {provider.data_for_review.image_url && (
-            <AccordionItem value="image_url">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50">
+            <AccordionItem value="image_url" className="border-b-0">
+              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
                   <Image className="w-5 h-5 text-primary" />
                   Profile Image
@@ -121,8 +121,8 @@ const ProviderCard: FC<ProviderCardProps> = ({
           )}
 
           {provider.data_for_review.professional_statement && (
-            <AccordionItem value="professional_statement">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50">
+            <AccordionItem value="professional_statement" className="border-b-0">
+              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
                   <FileText className="w-5 h-5 text-primary" />
                   Professional Statement
@@ -145,8 +145,8 @@ const ProviderCard: FC<ProviderCardProps> = ({
           )}
 
           {provider.data_for_review.searchable_keywords?.length > 0 && (
-            <AccordionItem value="searchable_keywords">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50">
+            <AccordionItem value="searchable_keywords" className="border-b-0">
+              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
                   <Tags className="w-5 h-5 text-primary" />
                   Searchable Keywords

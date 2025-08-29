@@ -1,3 +1,4 @@
+
 import type { SearchableKeywordItem } from '@/types';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -34,7 +35,7 @@ const KeywordsReview: FC<KeywordsReviewProps> = ({
           </Button>
         </div>
       </div>
-      <Card className="p-4">
+      <Card className="p-4 border-0 shadow-none">
         {fieldData.current && (
           <div className="mb-4">
             <h4 className="text-sm font-medium text-muted-foreground mb-2">
@@ -48,7 +49,7 @@ const KeywordsReview: FC<KeywordsReviewProps> = ({
         )}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {fieldData.proposed_updates.map((update, index) => (
-            <Card key={index} className="p-3">
+            <Card key={index} className="p-3 border-0 shadow-none bg-secondary/50">
               <div className="flex items-center space-x-2">
                 <Checkbox
                   id={`keyword-update-${index}-${Math.random()}`}
@@ -65,7 +66,7 @@ const KeywordsReview: FC<KeywordsReviewProps> = ({
               {(update.confidence_score || update.source || update.rationale) && (
                 <div className="mt-2 text-xs text-muted-foreground border-t pt-2">
                     {update.confidence_score && <p><strong>Confidence:</strong> {update.confidence_score}</p>}
-                    {update.source && <p><strong>Source:</strong> {update.source}</p>}
+                    {update.source && <p><strong>Source:</strong> {Array.isArray(update.source) ? update.source.join(', ') : update.source}</p>}
                     {update.rationale && <p className="mt-1"><strong>Rationale:</strong> {update.rationale}</p>}
                  </div>
               )}
