@@ -98,3 +98,9 @@ export interface DataEnrichmentRecommendation {
 export interface InputSchema {
   data_enrichment_recommendations: DataEnrichmentRecommendation[];
 }
+
+export interface Filters {
+  profileImage: boolean;
+  professionalStatement: boolean;
+  searchableKeywords: boolean;
+}

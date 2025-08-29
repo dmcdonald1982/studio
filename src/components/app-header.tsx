@@ -1,14 +1,27 @@
+
 import { Button } from '@/components/ui/button';
-import { Download, BrainCircuit, RotateCcw } from 'lucide-react';
+import { Download, BrainCircuit, RotateCcw, Filter } from 'lucide-react';
 import type { FC } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { Label } from './ui/label';
+import { Checkbox } from './ui/checkbox';
+import type { Filters } from '@/types';
 
 interface AppHeaderProps {
   onDownload: () => void;
   onReset: () => void;
   hasData: boolean;
+  filters: Filters;
+  onFilterChange: (filter: keyof Filters) => void;
 }
 
-const AppHeader: FC<AppHeaderProps> = ({ onDownload, onReset, hasData }) => {
+const AppHeader: FC<AppHeaderProps> = ({
+  onDownload,
+  onReset,
+  hasData,
+  filters,
+  onFilterChange,
+}) => {
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between p-4 bg-background/80 backdrop-blur-sm border-b">
       <div className="flex items-center gap-3">
@@ -19,6 +32,59 @@ const AppHeader: FC<AppHeaderProps> = ({ onDownload, onReset, hasData }) => {
       </div>
       {hasData && (
         <div className="flex items-center gap-2">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline" size="sm">
+                <Filter className="mr-2 h-4 w-4" />
+                Filter Sections
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-56">
+              <div className="grid gap-4">
+                <div className="space-y-2">
+                  <h4 className="font-medium leading-none">Global Filters</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Show or hide entire sections for all providers.
+                  </p>
+                </div>
+                <div className="grid gap-2">
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="profileImage"
+                      checked={filters.profileImage}
+                      onCheckedChange={() => onFilterChange('profileImage')}
+                    />
+                    <Label htmlFor="profileImage">Profile Image</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="professionalStatement"
+                      checked={filters.professionalStatement}
+                      onCheckedChange={() =>
+                        onFilterChange('professionalStatement')
+                      }
+                    />
+                    <Label htmlFor="professionalStatement">
+                      Professional Statement
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="searchableKeywords"
+                      checked={filters.searchableKeywords}
+                      onCheckedChange={() =>
+                        onFilterChange('searchableKeywords')
+                      }
+                    />
+                    <Label htmlFor="searchableKeywords">
+                      Searchable Keywords
+                    </Label>
+                  </div>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+
           <Button variant="outline" onClick={onReset} size="sm">
             <RotateCcw className="mr-2 h-4 w-4" /> Reset
           </Button>

@@ -1,7 +1,7 @@
 
 'use client';
 
-import type { ProviderWithSelections } from '@/types';
+import type { Filters, ProviderWithSelections } from '@/types';
 import {
   Card,
   CardContent,
@@ -18,7 +18,13 @@ import {
 import ImageReview from './review-fields/image-review';
 import StatementReview from './review-fields/statement-review';
 import KeywordsReview from './review-fields/keywords-review';
-import { Image, FileText, Tags, ChevronsUpDown, ChevronsDownUp } from 'lucide-react';
+import {
+  Image,
+  FileText,
+  Tags,
+  ChevronsUpDown,
+  ChevronsDownUp,
+} from 'lucide-react';
 import type { FC } from 'react';
 import { useState, useMemo } from 'react';
 import { Button } from './ui/button';
@@ -40,6 +46,7 @@ interface ProviderCardProps {
     keywordGroupIndex: number,
     select: boolean
   ) => void;
+  filters: Filters;
 }
 
 const ProviderCard: FC<ProviderCardProps> = ({
@@ -47,18 +54,28 @@ const ProviderCard: FC<ProviderCardProps> = ({
   onSelectionChange,
   onKeywordToggle,
   onKeywordSelectAll,
+  filters,
 }) => {
   const [openSections, setOpenSections] = useState<string[]>([]);
 
   const availableSections = useMemo(() => {
     const sections: string[] = [];
-    if (provider.data_for_review.image_url) sections.push('image_url');
-    if (provider.data_for_review.professional_statement) sections.push('professional_statement');
-    if (provider.data_for_review.searchable_keywords?.length > 0) sections.push('searchable_keywords');
+    if (filters.profileImage && provider.data_for_review.image_url)
+      sections.push('image_url');
+    if (
+      filters.professionalStatement &&
+      provider.data_for_review.professional_statement
+    )
+      sections.push('professional_statement');
+    if (
+      filters.searchableKeywords &&
+      provider.data_for_review.searchable_keywords?.length > 0
+    )
+      sections.push('searchable_keywords');
     return sections;
-  }, [provider]);
+  }, [provider, filters]);
 
-  const areAllSectionsOpen = openSections.length === availableSections.length;
+  const areAllSectionsOpen = openSections.length === availableSections.length && availableSections.length > 0;
 
   const toggleExpandCollapseAll = () => {
     if (areAllSectionsOpen) {
@@ -78,29 +95,35 @@ const ProviderCard: FC<ProviderCardProps> = ({
           <CardDescription>NPI: {provider.provider_id}</CardDescription>
         </div>
         <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={toggleExpandCollapseAll}>
-                {areAllSectionsOpen ? (
-                    <>
-                        <ChevronsUpDown className="mr-2 h-4 w-4" />
-                        Collapse All
-                    </>
-                ) : (
-                    <>
-                        <ChevronsDownUp className="mr-2 h-4 w-4" />
-                        Expand All
-                    </>
-                )}
+          {availableSections.length > 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={toggleExpandCollapseAll}
+            >
+              {areAllSectionsOpen ? (
+                <>
+                  <ChevronsUpDown className="mr-2 h-4 w-4" />
+                  Collapse All
+                </>
+              ) : (
+                <>
+                  <ChevronsDownUp className="mr-2 h-4 w-4" />
+                  Expand All
+                </>
+              )}
             </Button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="p-0">
-        <Accordion 
-            type="multiple" 
-            className="w-full"
-            value={openSections}
-            onValueChange={setOpenSections}
+        <Accordion
+          type="multiple"
+          className="w-full"
+          value={openSections}
+          onValueChange={setOpenSections}
         >
-          {provider.data_for_review.image_url && (
+          {filters.profileImage && provider.data_for_review.image_url && (
             <AccordionItem value="image_url" className="border-b-0">
               <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
@@ -120,64 +143,74 @@ const ProviderCard: FC<ProviderCardProps> = ({
             </AccordionItem>
           )}
 
-          {provider.data_for_review.professional_statement && (
-            <AccordionItem value="professional_statement" className="border-b-0">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
-                <div className="flex items-center gap-3">
-                  <FileText className="w-5 h-5 text-primary" />
-                  Professional Statement
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="p-6 bg-background">
-                <StatementReview
-                  fieldData={provider.data_for_review.professional_statement}
-                  selectedValue={provider.selections.professionalStatement}
-                  onChange={(value) =>
-                    onSelectionChange(
-                      provider.provider_id,
-                      'professionalStatement',
-                      value
-                    )
-                  }
-                />
-              </AccordionContent>
-            </AccordionItem>
-          )}
+          {filters.professionalStatement &&
+            provider.data_for_review.professional_statement && (
+              <AccordionItem
+                value="professional_statement"
+                className="border-b-0"
+              >
+                <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-5 h-5 text-primary" />
+                    Professional Statement
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-6 bg-background">
+                  <StatementReview
+                    fieldData={
+                      provider.data_for_review.professional_statement
+                    }
+                    selectedValue={provider.selections.professionalStatement}
+                    onChange={(value) =>
+                      onSelectionChange(
+                        provider.provider_id,
+                        'professionalStatement',
+                        value
+                      )
+                    }
+                  />
+                </AccordionContent>
+              </AccordionItem>
+            )}
 
-          {provider.data_for_review.searchable_keywords?.length > 0 && (
-            <AccordionItem value="searchable_keywords" className="border-b-0">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
-                <div className="flex items-center gap-3">
-                  <Tags className="w-5 h-5 text-primary" />
-                  Searchable Keywords
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="p-6 bg-background">
-                {provider.data_for_review.searchable_keywords.map(
-                  (keywordGroup, groupIndex) => (
-                    <KeywordsReview
-                      key={groupIndex}
-                      fieldData={keywordGroup}
-                      onToggle={(updateIndex) =>
-                        onKeywordToggle(
-                          provider.provider_id,
-                          groupIndex,
-                          updateIndex
-                        )
-                      }
-                      onSelectAll={(select) =>
-                        onKeywordSelectAll(
-                          provider.provider_id,
-                          groupIndex,
-                          select
-                        )
-                      }
-                    />
-                  )
-                )}
-              </AccordionContent>
-            </AccordionItem>
-          )}
+          {filters.searchableKeywords &&
+            provider.data_for_review.searchable_keywords?.length > 0 && (
+              <AccordionItem
+                value="searchable_keywords"
+                className="border-b-0"
+              >
+                <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
+                  <div className="flex items-center gap-3">
+                    <Tags className="w-5 h-5 text-primary" />
+                    Searchable Keywords
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-6 bg-background">
+                  {provider.data_for_review.searchable_keywords.map(
+                    (keywordGroup, groupIndex) => (
+                      <KeywordsReview
+                        key={groupIndex}
+                        fieldData={keywordGroup}
+                        onToggle={(updateIndex) =>
+                          onKeywordToggle(
+                            provider.provider_id,
+                            groupIndex,
+                            updateIndex
+                          )
+                        }
+                        onSelectAll={(select) =>
+                          onKeywordSelectAll(
+                            provider.provider_id,
+                            groupIndex,
+                            select
+                          )
+                        }
+                      />
+                    )
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            )}
         </Accordion>
       </CardContent>
     </Card>

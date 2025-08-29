@@ -9,10 +9,20 @@ import ProviderCard from '@/components/provider-card';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 import { initialData } from '@/lib/initial-data';
+import type { Filters } from '@/types';
 
 export default function Home() {
   const [providers, setProviders] = useState<ProviderWithSelections[]>([]);
   const { toast } = useToast();
+  const [filters, setFilters] = useState<Filters>({
+    profileImage: true,
+    professionalStatement: true,
+    searchableKeywords: true,
+  });
+
+  const handleFilterChange = (filter: keyof Filters) => {
+    setFilters((prev) => ({ ...prev, [filter]: !prev[filter] }));
+  };
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -319,6 +329,8 @@ export default function Home() {
         onDownload={handleDownload}
         onReset={handleReset}
         hasData={providers.length > 0}
+        filters={filters}
+        onFilterChange={handleFilterChange}
       />
       <main className="flex-grow p-4 md:p-8">
         {providers.length === 0 ? (
@@ -335,6 +347,7 @@ export default function Home() {
                 onSelectionChange={handleSelectionChange}
                 onKeywordToggle={handleKeywordToggle}
                 onKeywordSelectAll={handleKeywordSelectionAll}
+                filters={filters}
               />
             ))}
           </div>
