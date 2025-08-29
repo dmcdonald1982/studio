@@ -27,7 +27,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import type { FC } from 'react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
@@ -50,6 +50,7 @@ interface ProviderCardProps {
   ) => void;
   filters: Filters;
   isUpdated: boolean;
+  isExpanded?: boolean;
 }
 
 const ProviderCard: FC<ProviderCardProps> = ({
@@ -59,6 +60,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
   onKeywordSelectAll,
   filters,
   isUpdated,
+  isExpanded,
 }) => {
   const [openSections, setOpenSections] = useState<string[]>([]);
 
@@ -78,6 +80,14 @@ const ProviderCard: FC<ProviderCardProps> = ({
       sections.push('searchable_keywords');
     return sections;
   }, [provider, filters]);
+
+  useEffect(() => {
+    if (isExpanded) {
+      setOpenSections(availableSections);
+    } else {
+      setOpenSections([]);
+    }
+  }, [isExpanded, availableSections]);
 
   const areAllSectionsOpen =
     openSections.length === availableSections.length &&

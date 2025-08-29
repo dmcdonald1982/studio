@@ -20,6 +20,11 @@ export default function Home() {
     searchableKeywords: true,
     showUpdated: true,
   });
+  const [allCardsExpanded, setAllCardsExpanded] = useState<boolean>(false);
+
+  const handleToggleAllCards = () => {
+    setAllCardsExpanded((prev) => !prev);
+  };
 
   const handleFilterChange = (filter: keyof Filters) => {
     setFilters((prev) => ({ ...prev, [filter]: !prev[filter] }));
@@ -353,6 +358,8 @@ export default function Home() {
         hasData={providers.length > 0}
         filters={filters}
         onFilterChange={handleFilterChange}
+        onToggleAllCards={handleToggleAllCards}
+        areAllCardsExpanded={allCardsExpanded}
       />
       <main className="flex-grow p-4 md:p-8">
         {providers.length === 0 ? (
@@ -371,6 +378,7 @@ export default function Home() {
                 onKeywordSelectAll={handleKeywordSelectionAll}
                 filters={filters}
                 isUpdated={isProviderUpdated(provider)}
+                isExpanded={allCardsExpanded}
               />
             ))}
           </div>

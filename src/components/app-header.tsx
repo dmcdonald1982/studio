@@ -6,6 +6,8 @@ import {
   RotateCcw,
   Filter,
   Check,
+  ChevronsUpDown,
+  ChevronsDownUp,
 } from 'lucide-react';
 import type { FC } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
@@ -20,6 +22,8 @@ interface AppHeaderProps {
   hasData: boolean;
   filters: Filters;
   onFilterChange: (filter: keyof Filters) => void;
+  onToggleAllCards: () => void;
+  areAllCardsExpanded: boolean;
 }
 
 const AppHeader: FC<AppHeaderProps> = ({
@@ -28,6 +32,8 @@ const AppHeader: FC<AppHeaderProps> = ({
   hasData,
   filters,
   onFilterChange,
+  onToggleAllCards,
+  areAllCardsExpanded,
 }) => {
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between p-4 bg-background/80 backdrop-blur-sm border-b">
@@ -39,6 +45,19 @@ const AppHeader: FC<AppHeaderProps> = ({
       </div>
       {hasData && (
         <div className="flex items-center gap-2">
+           <Button variant="outline" size="sm" onClick={onToggleAllCards}>
+              {areAllCardsExpanded ? (
+                <>
+                  <ChevronsUpDown className="mr-2 h-4 w-4" />
+                  Collapse All Cards
+                </>
+              ) : (
+                <>
+                  <ChevronsDownUp className="mr-2 h-4 w-4" />
+                  Expand All Cards
+                </>
+              )}
+            </Button>
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
