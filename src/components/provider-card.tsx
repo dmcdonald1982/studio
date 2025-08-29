@@ -128,12 +128,12 @@ const ProviderCard: FC<ProviderCardProps> = ({
               {areAllSectionsOpen ? (
                 <>
                   <ChevronsUpDown className="mr-2 h-4 w-4" />
-                  Collapse All
+                  Collapse
                 </>
               ) : (
                 <>
                   <ChevronsDownUp className="mr-2 h-4 w-4" />
-                  Expand All
+                  Expand
                 </>
               )}
             </Button>

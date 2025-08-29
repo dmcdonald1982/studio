@@ -49,12 +49,12 @@ const AppHeader: FC<AppHeaderProps> = ({
               {areAllCardsExpanded ? (
                 <>
                   <ChevronsUpDown className="mr-2 h-4 w-4" />
-                  Collapse All Cards
+                  Collapse All
                 </>
               ) : (
                 <>
                   <ChevronsDownUp className="mr-2 h-4 w-4" />
-                  Expand All Cards
+                  Expand All
                 </>
               )}
             </Button>
