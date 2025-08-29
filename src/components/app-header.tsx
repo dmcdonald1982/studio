@@ -107,7 +107,7 @@ const AppHeader: FC<AppHeaderProps> = ({
             <RotateCcw className="mr-2 h-4 w-4" /> Reset
           </Button>
           <Button onClick={onDownload} size="sm">
-            <Download className="mr-2 h-4 w-4" /> Download JSON
+            <Download className="mr-2 h-4 w-4" /> Save Progress
           </Button>
         </div>
       )}
