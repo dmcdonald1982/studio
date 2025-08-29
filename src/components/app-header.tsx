@@ -34,7 +34,7 @@ const AppHeader: FC<AppHeaderProps> = ({
       <div className="flex items-center gap-3">
         <BrainCircuit className="w-8 h-8 text-primary" />
         <h1 className="text-xl md:text-2xl font-bold text-foreground">
-          Intelligent Provider Data Management
+          Intelligent Provider Data Enrichment
         </h1>
       </div>
       {hasData && (
