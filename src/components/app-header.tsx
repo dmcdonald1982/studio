@@ -1,11 +1,18 @@
 
 import { Button } from '@/components/ui/button';
-import { Download, BrainCircuit, RotateCcw, Filter } from 'lucide-react';
+import {
+  Download,
+  BrainCircuit,
+  RotateCcw,
+  Filter,
+  Check,
+} from 'lucide-react';
 import type { FC } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Label } from './ui/label';
 import { Checkbox } from './ui/checkbox';
 import type { Filters } from '@/types';
+import { Separator } from './ui/separator';
 
 interface AppHeaderProps {
   onDownload: () => void;
@@ -36,15 +43,15 @@ const AppHeader: FC<AppHeaderProps> = ({
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
                 <Filter className="mr-2 h-4 w-4" />
-                Filter Sections
+                Filter
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-56">
+            <PopoverContent className="w-64">
               <div className="grid gap-4">
                 <div className="space-y-2">
                   <h4 className="font-medium leading-none">Global Filters</h4>
                   <p className="text-sm text-muted-foreground">
-                    Show or hide entire sections for all providers.
+                    Show or hide sections and reviewed items.
                   </p>
                 </div>
                 <div className="grid gap-2">
@@ -79,6 +86,17 @@ const AppHeader: FC<AppHeaderProps> = ({
                     <Label htmlFor="searchableKeywords">
                       Searchable Keywords
                     </Label>
+                  </div>
+                </div>
+                <Separator />
+                <div className="grid gap-2">
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="showReviewed"
+                      checked={filters.showReviewed}
+                      onCheckedChange={() => onFilterChange('showReviewed')}
+                    />
+                    <Label htmlFor="showReviewed">Show Reviewed Cards</Label>
                   </div>
                 </div>
               </div>

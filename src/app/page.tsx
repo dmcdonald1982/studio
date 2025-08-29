@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import type { Provider, ProviderWithSelections, InputSchema } from '@/types';
 import AppHeader from '@/components/app-header';
 import DataUploader from '@/components/data-uploader';
@@ -18,11 +18,27 @@ export default function Home() {
     profileImage: true,
     professionalStatement: true,
     searchableKeywords: true,
+    showReviewed: true,
   });
 
   const handleFilterChange = (filter: keyof Filters) => {
     setFilters((prev) => ({ ...prev, [filter]: !prev[filter] }));
   };
+
+  const isProviderUpdated = (provider: ProviderWithSelections): boolean => {
+    if (provider.selections.imageUrl !== 'no-change') return true;
+    if (provider.selections.professionalStatement !== 'no-change') return true;
+    return provider.data_for_review.searchable_keywords.some((group) =>
+      group.proposed_updates.some((update) => update.selected)
+    );
+  };
+
+  const filteredProviders = useMemo(() => {
+    if (filters.showReviewed) {
+      return providers;
+    }
+    return providers.filter((p) => !isProviderUpdated(p));
+  }, [providers, filters.showReviewed]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -147,6 +163,12 @@ export default function Home() {
 
   const handleReset = () => {
     setProviders([]);
+    setFilters({
+      profileImage: true,
+      professionalStatement: true,
+      searchableKeywords: true,
+      showReviewed: true,
+    });
   };
 
   const handleSelectionChange = (
@@ -340,7 +362,7 @@ export default function Home() {
           />
         ) : (
           <div className="space-y-6">
-            {providers.map((provider) => (
+            {filteredProviders.map((provider) => (
               <ProviderCard
                 key={provider.provider_id}
                 provider={provider}
@@ -348,6 +370,7 @@ export default function Home() {
                 onKeywordToggle={handleKeywordToggle}
                 onKeywordSelectAll={handleKeywordSelectionAll}
                 filters={filters}
+                isUpdated={isProviderUpdated(provider)}
               />
             ))}
           </div>

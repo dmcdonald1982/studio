@@ -24,10 +24,12 @@ import {
   Tags,
   ChevronsUpDown,
   ChevronsDownUp,
+  CheckCircle2,
 } from 'lucide-react';
 import type { FC } from 'react';
 import { useState, useMemo } from 'react';
 import { Button } from './ui/button';
+import { Badge } from './ui/badge';
 
 interface ProviderCardProps {
   provider: ProviderWithSelections;
@@ -47,6 +49,7 @@ interface ProviderCardProps {
     select: boolean
   ) => void;
   filters: Filters;
+  isUpdated: boolean;
 }
 
 const ProviderCard: FC<ProviderCardProps> = ({
@@ -55,6 +58,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
   onKeywordToggle,
   onKeywordSelectAll,
   filters,
+  isUpdated,
 }) => {
   const [openSections, setOpenSections] = useState<string[]>([]);
 
@@ -75,7 +79,9 @@ const ProviderCard: FC<ProviderCardProps> = ({
     return sections;
   }, [provider, filters]);
 
-  const areAllSectionsOpen = openSections.length === availableSections.length && availableSections.length > 0;
+  const areAllSectionsOpen =
+    openSections.length === availableSections.length &&
+    availableSections.length > 0;
 
   const toggleExpandCollapseAll = () => {
     if (areAllSectionsOpen) {
@@ -89,9 +95,17 @@ const ProviderCard: FC<ProviderCardProps> = ({
     <Card className="overflow-hidden shadow-none border">
       <CardHeader className="bg-card flex-row items-center justify-between">
         <div>
-          <CardTitle className="text-xl">
-            {provider.first_name} {provider.last_name}
-          </CardTitle>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-xl">
+              {provider.first_name} {provider.last_name}
+            </CardTitle>
+            {isUpdated && (
+              <Badge variant="secondary" className="gap-1.5 pl-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
+                Reviewed
+              </Badge>
+            )}
+          </div>
           <CardDescription>NPI: {provider.provider_id}</CardDescription>
         </div>
         <div className="flex gap-2">
