@@ -50,6 +50,19 @@ interface ProviderCardProps {
   isExpanded?: boolean;
 }
 
+const DataFieldIndicator: FC<{ isUpdated: boolean }> = ({ isUpdated }) => (
+  <Badge
+    variant={isUpdated ? 'default' : 'secondary'}
+    className={`border text-xs ${
+      isUpdated
+        ? 'bg-accent text-accent-foreground'
+        : 'bg-secondary text-secondary-foreground'
+    }`}
+  >
+    {isUpdated ? 'Updated' : 'No Changes'}
+  </Badge>
+);
+
 const ProviderCard: FC<ProviderCardProps> = ({
   provider,
   onSelectionChange,
@@ -100,6 +113,12 @@ const ProviderCard: FC<ProviderCardProps> = ({
   
   const providerName = [provider.last_name, ', ', provider.first_name, provider.middle_name ? ` ${provider.middle_name}` : ''].join('');
 
+  const isImageUrlUpdated = provider.selections.imageUrl !== 'no-change';
+  const isProfessionalStatementUpdated = provider.selections.professionalStatement !== 'no-change';
+  const isKeywordsUpdated = provider.data_for_review.searchable_keywords.some(
+    (group) => group.proposed_updates.some((update) => update.selected)
+  );
+
   return (
     <Card className="overflow-hidden shadow-none border">
       <CardHeader 
@@ -135,6 +154,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
                   <Image className="w-5 h-5 text-primary" />
                   Profile Image
                 </div>
+                <DataFieldIndicator isUpdated={isImageUrlUpdated} />
               </AccordionTrigger>
               <AccordionContent className="p-6 bg-background">
                 <ImageReview
@@ -158,6 +178,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
                     <FileText className="w-5 h-5 text-primary" />
                     Professional Statement
                   </div>
+                  <DataFieldIndicator isUpdated={isProfessionalStatementUpdated} />
                 </AccordionTrigger>
                 <AccordionContent className="p-6 bg-background">
                   <StatementReview
@@ -187,6 +208,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
                     <Tags className="w-5 h-5 text-primary" />
                     Searchable Keywords
                   </div>
+                  <DataFieldIndicator isUpdated={isKeywordsUpdated} />
                 </AccordionTrigger>
                 <AccordionContent className="p-6 bg-background">
                   {provider.data_for_review.searchable_keywords.map(
