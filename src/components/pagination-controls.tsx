@@ -65,12 +65,11 @@ const PaginationControls: FC<PaginationControlsProps> = ({
           </Select>
         </div>
         <div className="flex-1 text-center text-sm text-muted-foreground">
-          {totalItems > 0 && (
+          {totalItems > 0 ? (
             <span>
               Displaying {startItem}–{endItem} of {totalItems}
             </span>
-          )}
-           {totalItems === 0 && (
+          ) : (
             <span>
               Displaying 0–0 of 0
             </span>

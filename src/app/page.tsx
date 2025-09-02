@@ -588,8 +588,7 @@ export default function Home() {
               ))}
                <div className="h-24" />
             </div>
-             {processedProviders.length > 0 && (
-              <PaginationControls
+             <PaginationControls
                 totalItems={processedProviders.length}
                 itemsPerPage={itemsPerPage}
                 currentPage={currentPage}
@@ -599,7 +598,6 @@ export default function Home() {
                   setCurrentPage(1);
                 }}
               />
-            )}
           </div>
         )}
       </main>
