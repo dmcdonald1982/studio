@@ -100,6 +100,8 @@ const ProviderCard: FC<ProviderCardProps> = ({
       setOpenSections(availableSections);
     }
   };
+  
+  const providerName = [provider.last_name, ', ', provider.first_name, provider.middle_name ? ` ${provider.middle_name}` : ''].join('');
 
   return (
     <Card className="overflow-hidden shadow-none border">
@@ -107,7 +109,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
         <div>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">
-              {provider.first_name} {provider.last_name}
+              {providerName}
             </CardTitle>
             {isUpdated && (
               <Badge variant="secondary" className="gap-1.5 pl-2">

@@ -26,6 +26,7 @@ export interface DataForReview {
 export interface Provider {
   first_name: string;
   last_name: string;
+  middle_name: string | null;
   provider_id: string; // NPI
   data_for_review: DataForReview;
 }

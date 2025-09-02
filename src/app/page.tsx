@@ -71,6 +71,7 @@ export default function Home() {
       const provider: Provider = {
         provider_id: p.npi,
         first_name: p.first_name,
+        middle_name: p.middle_name,
         last_name: p.last_name,
         data_for_review: {
           image_url: {
@@ -273,7 +274,7 @@ export default function Home() {
       return {
         internal_provider_profile: {
           first_name: providerData.first_name,
-          middle_name: null, // This info is not in the processed data
+          middle_name: providerData.middle_name,
           last_name: providerData.last_name,
           npi: providerData.provider_id,
         },
