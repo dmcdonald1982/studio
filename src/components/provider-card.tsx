@@ -22,13 +22,10 @@ import {
   Image,
   FileText,
   Tags,
-  ChevronsUpDown,
-  ChevronsDownUp,
   CheckCircle2,
 } from 'lucide-react';
 import type { FC } from 'react';
 import { useState, useMemo, useEffect } from 'react';
-import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
 interface ProviderCardProps {
@@ -105,7 +102,10 @@ const ProviderCard: FC<ProviderCardProps> = ({
 
   return (
     <Card className="overflow-hidden shadow-none border">
-      <CardHeader className="bg-card flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <CardHeader 
+        className="bg-card flex flex-col md:flex-row md:items-center md:justify-between gap-4 cursor-pointer hover:bg-secondary/50"
+        onClick={toggleExpandCollapseAll}
+      >
         <div>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">
@@ -119,27 +119,6 @@ const ProviderCard: FC<ProviderCardProps> = ({
             )}
           </div>
           <CardDescription>NPI: {provider.provider_id}</CardDescription>
-        </div>
-        <div className="flex gap-2 self-end md:self-auto">
-          {availableSections.length > 0 && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={toggleExpandCollapseAll}
-            >
-              {areAllSectionsOpen ? (
-                <>
-                  <ChevronsUpDown className="mr-2 h-4 w-4" />
-                  Collapse
-                </>
-              ) : (
-                <>
-                  <ChevronsDownUp className="mr-2 h-4 w-4" />
-                  Expand
-                </>
-              )}
-            </Button>
-          )}
         </div>
       </CardHeader>
       <CardContent className="p-0">
@@ -242,5 +221,3 @@ const ProviderCard: FC<ProviderCardProps> = ({
 };
 
 export default ProviderCard;
-
-    
