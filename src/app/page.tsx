@@ -395,7 +395,14 @@ export default function Home() {
           />
         ) : (
           <div>
-            <div className="flex items-center justify-end gap-2 mb-6">
+            <div className="flex items-center justify-between gap-2 mb-6">
+               <div>
+                  <p className="text-sm text-muted-foreground">
+                    {processedProviders.length} {processedProviders.length === 1 ? 'provider' : 'providers'}
+                  </p>
+              </div>
+              <div className="flex items-center gap-2">
+
               <Select value={sortBy} onValueChange={handleSortChange}>
                 <SelectTrigger className="w-[180px] h-9">
                   <ArrowDownAZ className="mr-2 h-4 w-4" />
@@ -440,7 +447,7 @@ export default function Home() {
                         <Checkbox
                           id="profileImage"
                           checked={filters.profileImage}
-                          onCheckedChange={() => onFilterChange('profileImage')}
+                          onCheckedChange={() => handleFilterChange('profileImage')}
                         />
                         <Label htmlFor="profileImage">Profile Image</Label>
                       </div>
@@ -449,7 +456,7 @@ export default function Home() {
                           id="professionalStatement"
                           checked={filters.professionalStatement}
                           onCheckedChange={() =>
-                            onFilterChange('professionalStatement')
+                            handleFilterChange('professionalStatement')
                           }
                         />
                         <Label htmlFor="professionalStatement">
@@ -461,7 +468,7 @@ export default function Home() {
                           id="searchableKeywords"
                           checked={filters.searchableKeywords}
                           onCheckedChange={() =>
-                            onFilterChange('searchableKeywords')
+                            handleFilterChange('searchableKeywords')
                           }
                         />
                         <Label htmlFor="searchableKeywords">
@@ -475,7 +482,7 @@ export default function Home() {
                         <Checkbox
                           id="showUpdated"
                           checked={filters.showUpdated}
-                          onCheckedChange={() => onFilterChange('showUpdated')}
+                          onCheckedChange={() => handleFilterChange('showUpdated')}
                         />
                         <Label htmlFor="showUpdated">Show Updated Cards</Label>
                       </div>
@@ -483,6 +490,7 @@ export default function Home() {
                   </div>
                 </PopoverContent>
               </Popover>
+              </div>
             </div>
             <div className="space-y-6">
               {processedProviders.map((provider) => (
