@@ -6,6 +6,7 @@ import type { Provider, ProviderWithSelections, InputSchema } from '@/types';
 import AppHeader from '@/components/app-header';
 import DataUploader from '@/components/data-uploader';
 import ProviderCard from '@/components/provider-card';
+import PaginationControls from '@/components/pagination-controls';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 import { initialData } from '@/lib/initial-data';
@@ -33,6 +34,8 @@ export default function Home() {
   });
   const [allCardsExpanded, setAllCardsExpanded] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortByType>('name-asc');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
 
   const handleToggleAllCards = () => {
     setAllCardsExpanded((prev) => !prev);
@@ -91,6 +94,12 @@ export default function Home() {
     
     return sorted;
   }, [providers, filters, sortBy]);
+
+  const paginatedProviders = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    return processedProviders.slice(startIndex, endIndex);
+  }, [processedProviders, currentPage, itemsPerPage]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -226,6 +235,8 @@ export default function Home() {
       hideUpdated: false,
     });
     setSortBy('name-asc');
+    setCurrentPage(1);
+    setItemsPerPage(10);
   };
 
   const handleSelectionChange = (
@@ -419,7 +430,7 @@ export default function Home() {
         onToggleAllCards={handleToggleAllCards}
         allCardsExpanded={allCardsExpanded}
       />
-      <main className="flex-grow p-4 md:p-8">
+      <main className="flex-grow p-4 md:p-8 pb-24">
         {providers.length === 0 ? (
           <DataUploader
             onDataLoad={handleDataLoad}
@@ -533,7 +544,7 @@ export default function Home() {
 
 
             <div className="space-y-6">
-              {processedProviders.map((provider) => (
+              {paginatedProviders.map((provider) => (
                 <ProviderCard
                   key={provider.provider_id}
                   provider={provider}
@@ -546,6 +557,18 @@ export default function Home() {
                 />
               ))}
             </div>
+             {processedProviders.length > itemsPerPage && (
+              <PaginationControls
+                totalItems={processedProviders.length}
+                itemsPerPage={itemsPerPage}
+                currentPage={currentPage}
+                onPageChange={setCurrentPage}
+                onItemsPerPageChange={(value) => {
+                  setItemsPerPage(value);
+                  setCurrentPage(1);
+                }}
+              />
+            )}
           </div>
         )}
       </main>
@@ -553,7 +576,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-    
