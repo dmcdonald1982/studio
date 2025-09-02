@@ -428,7 +428,7 @@ export default function Home() {
         onToggleAllCards={handleToggleAllCards}
         allCardsExpanded={allCardsExpanded}
       />
-      <main className="flex-grow p-4 md:p-8 pb-32">
+      <main className="flex-grow p-4 md:p-8">
         {providers.length === 0 ? (
           <DataUploader
             onDataLoad={handleDataLoad}
@@ -554,6 +554,7 @@ export default function Home() {
                   isExpanded={allCardsExpanded}
                 />
               ))}
+               <div className="h-24" />
             </div>
              {processedProviders.length > itemsPerPage && (
               <PaginationControls
