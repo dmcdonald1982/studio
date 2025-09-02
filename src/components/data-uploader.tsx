@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, type ChangeEvent, type FC } from 'react';
@@ -109,7 +110,7 @@ const DataUploader: FC<DataUploaderProps> = ({ onDataLoad, onUseSampleData }) =>
                 onClick={onUseSampleData}
               >
                 <TestTube2 className="mr-2 h-4 w-4" />
-                Use Sample Data
+                Use Test/Example Data
               </Button>
         </CardFooter>
       </Card>
