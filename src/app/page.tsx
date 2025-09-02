@@ -417,6 +417,8 @@ export default function Home() {
         onDownload={handleDownload}
         onReset={handleReset}
         hasData={providers.length > 0}
+        onToggleAllCards={handleToggleAllCards}
+        allCardsExpanded={allCardsExpanded}
       />
       <main className="flex-grow p-4 md:p-8">
         {providers.length === 0 ? (
@@ -434,30 +436,6 @@ export default function Home() {
               </div>
               <div className="flex items-center gap-2">
 
-              <Select value={sortBy} onValueChange={(value) => handleSortChange(value as SortByType)}>
-                <SelectTrigger className="w-full md:w-[180px] h-9">
-                  <ArrowDownAZ className="mr-2 h-4 w-4" />
-                  <SelectValue placeholder="Sort by" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="name-asc">Name (A-Z)</SelectItem>
-                  <SelectItem value="name-desc">Name (Z-A)</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <Button variant="outline" size="sm" onClick={handleToggleAllCards} className='hidden md:inline-flex'>
-                {allCardsExpanded ? (
-                  <>
-                    <ChevronsUpDown className="mr-2 h-4 w-4" />
-                    Collapse All
-                  </>
-                ) : (
-                  <>
-                    <ChevronsDownUp className="mr-2 h-4 w-4" />
-                    Expand All
-                  </>
-                )}
-              </Button>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button variant="outline" size="sm">
@@ -521,6 +499,18 @@ export default function Home() {
                   </div>
                 </PopoverContent>
               </Popover>
+
+              <Select value={sortBy} onValueChange={(value) => handleSortChange(value as SortByType)}>
+                <SelectTrigger className="w-full md:w-[180px] h-9">
+                  <ArrowDownAZ className="mr-2 h-4 w-4" />
+                  <SelectValue placeholder="Sort by" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+                  <SelectItem value="name-desc">Name (Z-A)</SelectItem>
+                </SelectContent>
+              </Select>
+
               </div>
             </div>
 
@@ -564,5 +554,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
