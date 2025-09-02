@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Upload, FileJson, TestTube2 } from 'lucide-react';
+import { Upload, FileText, TestTube2 } from 'lucide-react';
 import { Label } from './ui/label';
 
 interface DataUploaderProps {
@@ -43,19 +43,18 @@ const DataUploader: FC<DataUploaderProps> = ({ onDataLoad, onUseSampleData }) =>
 
   return (
     <div className="max-w-2xl mx-auto">
-      <Card className="shadow-none border-2">
+      <Card className="shadow-lg border-2 rounded-xl">
         <CardHeader>
           <CardTitle className="text-2xl">Load Provider Data</CardTitle>
           <CardDescription>
-            Upload a JSON file or paste the raw text to begin the review
-            process.
+            Upload a JSON file or paste the text to begin the review process.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="paste">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="paste">
-                <FileJson className="mr-2 h-4 w-4" />
+                <FileText className="mr-2 h-4 w-4" />
                 Paste Text
               </TabsTrigger>
               <TabsTrigger value="upload">
@@ -66,12 +65,12 @@ const DataUploader: FC<DataUploaderProps> = ({ onDataLoad, onUseSampleData }) =>
             <TabsContent value="paste" className="mt-4">
               <Textarea
                 placeholder="Paste your JSON data here..."
-                className="min-h-[200px] font-mono text-sm"
+                className="min-h-[200px] font-mono text-sm rounded-lg"
                 value={jsonText}
                 onChange={(e) => setJsonText(e.target.value)}
               />
               <Button onClick={handleLoadData} className="w-full mt-4">
-                Load Pasted Data
+                Load Data
               </Button>
             </TabsContent>
             <TabsContent value="upload" className="mt-4">

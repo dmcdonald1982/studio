@@ -17,8 +17,9 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Filter, ArrowDownAZ, X, ChevronRight } from 'lucide-react';
+import { Filter, ArrowDownAZ, X, ChevronRight, Info } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 
 
 export type SortByType = 'name-asc' | 'name-desc';
@@ -593,18 +594,30 @@ export default function Home() {
 
 
             <div className="space-y-6">
-              {paginatedProviders.map((provider) => (
-                <ProviderCard
-                  key={provider.provider_id}
-                  provider={provider}
-                  onSelectionChange={handleSelectionChange}
-                  onKeywordToggle={handleKeywordToggle}
-                  onKeywordSelectAll={handleKeywordSelectionAll}
-                  filters={filters}
-                  isUpdated={isProviderUpdated(provider)}
-                  isExpanded={allCardsExpanded}
-                />
-              ))}
+              {paginatedProviders.length > 0 ? (
+                  paginatedProviders.map((provider) => (
+                  <ProviderCard
+                    key={provider.provider_id}
+                    provider={provider}
+                    onSelectionChange={handleSelectionChange}
+                    onKeywordToggle={handleKeywordToggle}
+                    onKeywordSelectAll={handleKeywordSelectionAll}
+                    filters={filters}
+                    isUpdated={isProviderUpdated(provider)}
+                    isExpanded={allCardsExpanded}
+                  />
+                ))
+              ) : (
+                <Card className="shadow-none border-dashed border-2">
+                  <CardContent className="p-10 text-center">
+                    <Info className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <h3 className="mt-4 text-lg font-medium">No matching providers</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Try adjusting your filter criteria to see more results.
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
                <div className="h-24" />
             </div>
              <PaginationControls
