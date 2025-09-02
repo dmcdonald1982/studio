@@ -11,6 +11,8 @@ import { useToast } from '@/hooks/use-toast';
 import { initialData } from '@/lib/initial-data';
 import type { Filters } from '@/types';
 
+export type SortByType = 'name-asc' | 'name-desc';
+
 export default function Home() {
   const [providers, setProviders] = useState<ProviderWithSelections[]>([]);
   const { toast } = useToast();
@@ -21,6 +23,7 @@ export default function Home() {
     showUpdated: true,
   });
   const [allCardsExpanded, setAllCardsExpanded] = useState<boolean>(false);
+  const [sortBy, setSortBy] = useState<SortByType>('name-asc');
 
   const handleToggleAllCards = () => {
     setAllCardsExpanded((prev) => !prev);
@@ -28,6 +31,10 @@ export default function Home() {
 
   const handleFilterChange = (filter: keyof Filters) => {
     setFilters((prev) => ({ ...prev, [filter]: !prev[filter] }));
+  };
+
+  const handleSortChange = (value: SortByType) => {
+    setSortBy(value);
   };
 
   const isProviderUpdated = (provider: ProviderWithSelections): boolean => {
@@ -38,12 +45,25 @@ export default function Home() {
     );
   };
 
-  const filteredProviders = useMemo(() => {
+  const processedProviders = useMemo(() => {
+    const sorted = [...providers].sort((a, b) => {
+      const nameA =
+        `${a.last_name} ${a.first_name} ${a.middle_name || ''}`.trim();
+      const nameB =
+        `${b.last_name} ${b.first_name} ${b.middle_name || ''}`.trim();
+
+      if (sortBy === 'name-asc') {
+        return nameA.localeCompare(nameB);
+      } else {
+        return nameB.localeCompare(nameA);
+      }
+    });
+
     if (filters.showUpdated) {
-      return providers;
+      return sorted;
     }
-    return providers.filter((p) => !isProviderUpdated(p));
-  }, [providers, filters.showUpdated]);
+    return sorted.filter((p) => !isProviderUpdated(p));
+  }, [providers, filters.showUpdated, sortBy]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -175,6 +195,7 @@ export default function Home() {
       searchableKeywords: true,
       showUpdated: true,
     });
+    setSortBy('name-asc');
   };
 
   const handleSelectionChange = (
@@ -361,6 +382,8 @@ export default function Home() {
         onFilterChange={handleFilterChange}
         onToggleAllCards={handleToggleAllCards}
         areAllCardsExpanded={allCardsExpanded}
+        sortBy={sortBy}
+        onSortChange={handleSortChange}
       />
       <main className="flex-grow p-4 md:p-8">
         {providers.length === 0 ? (
@@ -370,7 +393,7 @@ export default function Home() {
           />
         ) : (
           <div className="space-y-6">
-            {filteredProviders.map((provider) => (
+            {processedProviders.map((provider) => (
               <ProviderCard
                 key={provider.provider_id}
                 provider={provider}

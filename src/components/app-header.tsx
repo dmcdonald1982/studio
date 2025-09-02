@@ -8,6 +8,7 @@ import {
   Check,
   ChevronsUpDown,
   ChevronsDownUp,
+  ArrowDownAZ,
 } from 'lucide-react';
 import type { FC } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
@@ -15,6 +16,14 @@ import { Label } from './ui/label';
 import { Checkbox } from './ui/checkbox';
 import type { Filters } from '@/types';
 import { Separator } from './ui/separator';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
+import type { SortByType } from '@/app/page';
 
 interface AppHeaderProps {
   onDownload: () => void;
@@ -24,6 +33,8 @@ interface AppHeaderProps {
   onFilterChange: (filter: keyof Filters) => void;
   onToggleAllCards: () => void;
   areAllCardsExpanded: boolean;
+  sortBy: SortByType;
+  onSortChange: (value: SortByType) => void;
 }
 
 const AppHeader: FC<AppHeaderProps> = ({
@@ -34,6 +45,8 @@ const AppHeader: FC<AppHeaderProps> = ({
   onFilterChange,
   onToggleAllCards,
   areAllCardsExpanded,
+  sortBy,
+  onSortChange,
 }) => {
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between p-4 bg-background/80 backdrop-blur-sm border-b">
@@ -45,19 +58,30 @@ const AppHeader: FC<AppHeaderProps> = ({
       </div>
       {hasData && (
         <div className="flex items-center gap-2">
-           <Button variant="outline" size="sm" onClick={onToggleAllCards}>
-              {areAllCardsExpanded ? (
-                <>
-                  <ChevronsUpDown className="mr-2 h-4 w-4" />
-                  Collapse All
-                </>
-              ) : (
-                <>
-                  <ChevronsDownUp className="mr-2 h-4 w-4" />
-                  Expand All
-                </>
-              )}
-            </Button>
+          <Select value={sortBy} onValueChange={onSortChange}>
+            <SelectTrigger className="w-[180px] h-9">
+              <ArrowDownAZ className="mr-2 h-4 w-4" />
+              <SelectValue placeholder="Sort by" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+              <SelectItem value="name-desc">Name (Z-A)</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <Button variant="outline" size="sm" onClick={onToggleAllCards}>
+            {areAllCardsExpanded ? (
+              <>
+                <ChevronsUpDown className="mr-2 h-4 w-4" />
+                Collapse All
+              </>
+            ) : (
+              <>
+                <ChevronsDownUp className="mr-2 h-4 w-4" />
+                Expand All
+              </>
+            )}
+          </Button>
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
