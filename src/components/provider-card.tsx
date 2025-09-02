@@ -108,12 +108,26 @@ const ProviderCard: FC<ProviderCardProps> = ({
   }, [provider, filters, isImageUrlUpdated, isProfessionalStatementUpdated, isKeywordsUpdated]);
 
   useEffect(() => {
-    if (isExpanded) {
+    // This effect now only runs when the global `isExpanded` prop changes.
+    // It will not run on every re-render of the card.
+    if (isExpanded === true) {
       setOpenSections(availableSections);
-    } else {
+    } else if (isExpanded === false) {
       setOpenSections([]);
     }
-  }, [isExpanded, availableSections]);
+  }, [isExpanded]);
+
+
+  useEffect(() => {
+    // This effect ensures that if a filter removes a section that was open,
+    // the `openSections` state is cleaned up to avoid inconsistencies.
+    setOpenSections((currentOpenSections) =>
+      currentOpenSections.filter((section) =>
+        availableSections.includes(section)
+      )
+    );
+  }, [availableSections]);
+
 
   const areAllSectionsOpen =
     openSections.length === availableSections.length &&
