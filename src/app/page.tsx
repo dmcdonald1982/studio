@@ -488,12 +488,6 @@ export default function Home() {
                 </PopoverTrigger>
                 <PopoverContent className="w-80">
                   <div className="grid gap-4">
-                    <div className="space-y-2">
-                      <h4 className="font-medium leading-none">Global Filters</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Hide sections and updated items.
-                      </p>
-                    </div>
                     <div className="grid gap-2">
                       <div className="flex items-center justify-between space-x-2">
                          <div className="flex items-center space-x-2">
@@ -609,5 +603,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
