@@ -92,43 +92,26 @@ export default function Home() {
     return sorted;
   }, [providers, filters, sortBy]);
 
-    const filterCounts = useMemo(() => {
-    const getFilteredProviders = (excludeFilter?: keyof Filters) => {
-      let tempFiltered = [...providers];
+  const filterCounts = useMemo(() => {
+    const baseProviders = providers.filter(p => providerHasContent(p, {
+        hideProfileImage: false,
+        hideProfessionalStatement: false,
+        hideSearchableKeywords: false,
+        hideUpdated: filters.hideUpdated
+    }));
 
-      const activeFilters = { ...filters };
-      if (excludeFilter) {
-        activeFilters[excludeFilter] = false;
-      }
-
-      if (activeFilters.hideUpdated) {
-        tempFiltered = tempFiltered.filter(p => !isProviderUpdated(p));
-      }
-      
-      tempFiltered = tempFiltered.filter(p => providerHasContent(p, activeFilters));
-
-      return tempFiltered;
-    };
-  
-    const baseProvidersForImage = getFilteredProviders('hideProfileImage');
-    const imageCount = baseProvidersForImage.filter(p => (p.data_for_review.image_url?.current || (p.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0)).length;
-
-    const baseProvidersForStatement = getFilteredProviders('hideProfessionalStatement');
-    const statementCount = baseProvidersForStatement.filter(p => (p.data_for_review.professional_statement?.current || (p.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0)).length;
-
-    const baseProvidersForKeywords = getFilteredProviders('hideSearchableKeywords');
-    const keywordsCount = baseProvidersForKeywords.filter(p => (p.data_for_review.searchable_keywords?.length ?? 0) > 0).length;
-
-    const baseProvidersForUpdated = getFilteredProviders('hideUpdated');
-    const updatedCount = baseProvidersForUpdated.filter(p => isProviderUpdated(p)).length;
+    const afterImage = baseProviders.filter(p => providerHasContent(p, {...filters, hideProfileImage: false}));
+    const afterStatement = baseProviders.filter(p => providerHasContent(p, {...filters, hideProfessionalStatement: false}));
+    const afterKeywords = baseProviders.filter(p => providerHasContent(p, {...filters, hideSearchableKeywords: false}));
+    const afterUpdated = providers.filter(p => providerHasContent(p, filters));
 
     return {
-      hideProfileImage: filters.hideProfileImage ? processedProviders.length : imageCount,
-      hideProfessionalStatement: filters.hideProfessionalStatement ? processedProviders.length : statementCount,
-      hideSearchableKeywords: filters.hideSearchableKeywords ? processedProviders.length : keywordsCount,
-      hideUpdated: filters.hideUpdated ? processedProviders.length : updatedCount,
-    };
-  }, [providers, filters, processedProviders.length]);
+        hideProfileImage: afterImage.length,
+        hideProfessionalStatement: afterStatement.length,
+        hideSearchableKeywords: afterKeywords.length,
+        hideUpdated: afterUpdated.filter(p => isProviderUpdated(p)).length,
+    }
+}, [providers, filters]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
