@@ -95,7 +95,7 @@ export default function Home() {
       if (sortBy === 'name-asc') {
         return nameA.localeCompare(nameB);
       } else {
-        return nameB.localeCompare(nameA);
+        return nameB.localeCompare(a);
       }
     });
     
@@ -589,7 +589,7 @@ export default function Home() {
                <div className="h-24" />
             </div>
              <PaginationControls
-                totalItems={processedProviders.length}
+                totalItems={paginatedProviders.length}
                 itemsPerPage={itemsPerPage}
                 currentPage={currentPage}
                 onPageChange={setCurrentPage}
