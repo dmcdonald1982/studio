@@ -64,18 +64,37 @@ export default function Home() {
     );
   };
 
-  const providerHasContent = (provider: ProviderWithSelections, currentFilters: Filters): boolean => {
-    if (!currentFilters.hideProfileImage && (provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0)) {
+  const providerHasVisibleContent = (provider: ProviderWithSelections, currentFilters: Filters): boolean => {
+    const isImageUrlUpdated = provider.selections.imageUrl !== 'no-change';
+    const isProfessionalStatementUpdated = provider.selections.professionalStatement !== 'no-change';
+    const isKeywordsUpdated = provider.data_for_review.searchable_keywords.some(
+      (group) => group.proposed_updates.some((update) => update.selected)
+    );
+
+    const hasImageUrl = provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0;
+    if (!currentFilters.hideProfileImage && hasImageUrl) {
+      if ((!currentFilters.hideUpdated || !isImageUrlUpdated) && (!currentFilters.hideUnchanged || isImageUrlUpdated)) {
         return true;
+      }
     }
-    if (!currentFilters.hideProfessionalStatement && (provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0)) {
+  
+    const hasStatement = provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0;
+    if (!currentFilters.hideProfessionalStatement && hasStatement) {
+      if ((!currentFilters.hideUpdated || !isProfessionalStatementUpdated) && (!currentFilters.hideUnchanged || isProfessionalStatementUpdated)) {
         return true;
+      }
     }
-    if (!currentFilters.hideSearchableKeywords && (provider.data_for_review.searchable_keywords?.length ?? 0) > 0) {
+  
+    const hasKeywords = (provider.data_for_review.searchable_keywords?.length ?? 0) > 0;
+    if (!currentFilters.hideSearchableKeywords && hasKeywords) {
+      if ((!currentFilters.hideUpdated || !isKeywordsUpdated) && (!currentFilters.hideUnchanged || isKeywordsUpdated)) {
         return true;
+      }
     }
+
     return false;
   };
+
 
   const processedProviders = useMemo(() => {
     let filtered = [...providers];
@@ -83,8 +102,9 @@ export default function Home() {
     if (filters.hideUpdatedCards) {
       filtered = filtered.filter(p => !isProviderUpdated(p));
     }
+    
+    filtered = filtered.filter((p) => providerHasVisibleContent(p, filters));
 
-    filtered = filtered.filter((p) => providerHasContent(p, filters));
 
     let sorted = filtered.sort((a, b) => {
       const nameA =
@@ -604,5 +624,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

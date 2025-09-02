@@ -85,29 +85,23 @@ const ProviderCard: FC<ProviderCardProps> = ({
 
     const hasImageUrl = provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0;
     if (!filters.hideProfileImage && hasImageUrl) {
-        if (!filters.hideUpdated || !isImageUrlUpdated) {
-            if (!filters.hideUnchanged || isImageUrlUpdated) {
-                sections.push('image_url');
-            }
-        }
+      if ((!filters.hideUpdated || !isImageUrlUpdated) && (!filters.hideUnchanged || isImageUrlUpdated)) {
+          sections.push('image_url');
+      }
     }
 
     const hasStatement = provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0;
     if (!filters.hideProfessionalStatement && hasStatement) {
-        if (!filters.hideUpdated || !isProfessionalStatementUpdated) {
-            if (!filters.hideUnchanged || isProfessionalStatementUpdated) {
-                sections.push('professional_statement');
-            }
-        }
+      if ((!filters.hideUpdated || !isProfessionalStatementUpdated) && (!filters.hideUnchanged || isProfessionalStatementUpdated)) {
+          sections.push('professional_statement');
+      }
     }
     
     const hasKeywords = (provider.data_for_review.searchable_keywords?.length ?? 0) > 0;
     if (!filters.hideSearchableKeywords && hasKeywords) {
-        if (!filters.hideUpdated || !isKeywordsUpdated) {
-            if (!filters.hideUnchanged || isKeywordsUpdated) {
-                sections.push('searchable_keywords');
-            }
-        }
+      if ((!filters.hideUpdated || !isKeywordsUpdated) && (!filters.hideUnchanged || isKeywordsUpdated)) {
+          sections.push('searchable_keywords');
+      }
     }
 
     return sections;
