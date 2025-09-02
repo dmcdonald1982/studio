@@ -571,7 +571,7 @@ export default function Home() {
               </Popover>
 
               <Select value={sortBy} onValueChange={(value) => handleSortChange(value as SortByType)}>
-                <SelectTrigger className="w-full md:w-[180px] h-9">
+                <SelectTrigger className="w-auto h-9">
                   <ArrowDownAZ className="mr-2 h-4 w-4" />
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
