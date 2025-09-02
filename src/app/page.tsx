@@ -415,7 +415,6 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-background">
       <AppHeader
         onDownload={handleDownload}
-        onReset={handleReset}
         hasData={providers.length > 0}
         onToggleAllCards={handleToggleAllCards}
         allCardsExpanded={allCardsExpanded}

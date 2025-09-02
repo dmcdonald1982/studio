@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import {
   Download,
   BrainCircuit,
-  RotateCcw,
   ChevronsUpDown,
   ChevronsDownUp,
 } from 'lucide-react';
@@ -11,7 +10,6 @@ import type { FC } from 'react';
 
 interface AppHeaderProps {
   onDownload: () => void;
-  onReset: () => void;
   hasData: boolean;
   allCardsExpanded: boolean;
   onToggleAllCards: () => void;
@@ -19,7 +17,6 @@ interface AppHeaderProps {
 
 const AppHeader: FC<AppHeaderProps> = ({
   onDownload,
-  onReset,
   hasData,
   allCardsExpanded,
   onToggleAllCards,
@@ -46,10 +43,6 @@ const AppHeader: FC<AppHeaderProps> = ({
                 Expand All
               </>
             )}
-          </Button>
-          <Button variant="outline" onClick={onReset} size="sm">
-            <RotateCcw className="mr-0 md:mr-2 h-4 w-4" /> 
-            <span className="hidden md:inline">Reset</span>
           </Button>
           <Button onClick={onDownload} size="sm">
             <Download className="mr-0 md:mr-2 h-4 w-4" /> 
