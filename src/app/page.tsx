@@ -44,7 +44,6 @@ export default function Home() {
   const handleFilterChange = (filter: keyof Filters) => {
     setFilters((prev) => ({ ...prev, [filter]: !prev[filter] }));
   };
-
   const handleSortChange = (value: SortByType) => {
     setSortBy(value);
   };
@@ -72,7 +71,6 @@ export default function Home() {
 
   const processedProviders = useMemo(() => {
     let filtered = [...providers];
-
     if (filters.hideUpdated) {
       filtered = filtered.filter((p) => !isProviderUpdated(p));
     }
@@ -430,7 +428,7 @@ export default function Home() {
         onToggleAllCards={handleToggleAllCards}
         allCardsExpanded={allCardsExpanded}
       />
-      <main className="flex-grow p-4 md:p-8 pb-24">
+      <main className="flex-grow p-4 md:p-8 pb-32">
         {providers.length === 0 ? (
           <DataUploader
             onDataLoad={handleDataLoad}
