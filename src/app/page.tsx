@@ -32,6 +32,7 @@ export default function Home() {
     hideSearchableKeywords: false,
     hideUnchanged: false,
     hideUpdated: false,
+    hideUpdatedCards: false,
   });
   const [allCardsExpanded, setAllCardsExpanded] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortByType>('name-asc');
@@ -78,6 +79,10 @@ export default function Home() {
 
   const processedProviders = useMemo(() => {
     let filtered = [...providers];
+
+    if (filters.hideUpdatedCards) {
+      filtered = filtered.filter(p => !isProviderUpdated(p));
+    }
 
     filtered = filtered.filter((p) => providerHasContent(p, filters));
 
@@ -236,6 +241,7 @@ export default function Home() {
       hideSearchableKeywords: false,
       hideUnchanged: false,
       hideUpdated: false,
+      hideUpdatedCards: false,
     });
     setSortBy('name-asc');
     setCurrentPage(1);
@@ -423,6 +429,7 @@ export default function Home() {
     if (filters.hideSearchableKeywords) applied.push({key: 'hideSearchableKeywords', label: 'Hiding Searchable Keywords'});
     if (filters.hideUnchanged) applied.push({key: 'hideUnchanged', label: 'Hiding Unchanged Fields'});
     if (filters.hideUpdated) applied.push({key: 'hideUpdated', label: 'Hiding Updated Fields'});
+    if (filters.hideUpdatedCards) applied.push({key: 'hideUpdatedCards', label: 'Hiding Updated Cards'});
     return applied;
   }, [filters]);
 
@@ -516,6 +523,17 @@ export default function Home() {
                           onCheckedChange={() => handleFilterChange('hideUpdated')}
                         />
                         <Label htmlFor="hideUpdated">Hide Updated Fields</Label>
+                      </div>
+                    </div>
+                    <Separator />
+                    <div className="grid gap-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="hideUpdatedCards"
+                          checked={filters.hideUpdatedCards}
+                          onCheckedChange={() => handleFilterChange('hideUpdatedCards')}
+                        />
+                        <Label htmlFor="hideUpdatedCards">Hide Updated Cards</Label>
                       </div>
                     </div>
                   </div>

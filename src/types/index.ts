@@ -106,4 +106,5 @@ export interface Filters {
   hideSearchableKeywords: boolean;
   hideUnchanged: boolean;
   hideUpdated: boolean;
+  hideUpdatedCards: boolean;
 }
