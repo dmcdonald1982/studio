@@ -10,6 +10,14 @@ import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 import { initialData } from '@/lib/initial-data';
 import type { Filters } from '@/types';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Separator } from '@/components/ui/separator';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Filter, ChevronsUpDown, ChevronsDownUp, ArrowDownAZ } from 'lucide-react';
+
 
 export type SortByType = 'name-asc' | 'name-desc';
 
@@ -378,12 +386,6 @@ export default function Home() {
         onDownload={handleDownload}
         onReset={handleReset}
         hasData={providers.length > 0}
-        filters={filters}
-        onFilterChange={handleFilterChange}
-        onToggleAllCards={handleToggleAllCards}
-        areAllCardsExpanded={allCardsExpanded}
-        sortBy={sortBy}
-        onSortChange={handleSortChange}
       />
       <main className="flex-grow p-4 md:p-8">
         {providers.length === 0 ? (
@@ -392,19 +394,110 @@ export default function Home() {
             onUseSampleData={handleUseSampleData}
           />
         ) : (
-          <div className="space-y-6">
-            {processedProviders.map((provider) => (
-              <ProviderCard
-                key={provider.provider_id}
-                provider={provider}
-                onSelectionChange={handleSelectionChange}
-                onKeywordToggle={handleKeywordToggle}
-                onKeywordSelectAll={handleKeywordSelectionAll}
-                filters={filters}
-                isUpdated={isProviderUpdated(provider)}
-                isExpanded={allCardsExpanded}
-              />
-            ))}
+          <div>
+            <div className="flex items-center justify-end gap-2 mb-6">
+              <Select value={sortBy} onValueChange={handleSortChange}>
+                <SelectTrigger className="w-[180px] h-9">
+                  <ArrowDownAZ className="mr-2 h-4 w-4" />
+                  <SelectValue placeholder="Sort by" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+                  <SelectItem value="name-desc">Name (Z-A)</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Button variant="outline" size="sm" onClick={handleToggleAllCards}>
+                {allCardsExpanded ? (
+                  <>
+                    <ChevronsUpDown className="mr-2 h-4 w-4" />
+                    Collapse All
+                  </>
+                ) : (
+                  <>
+                    <ChevronsDownUp className="mr-2 h-4 w-4" />
+                    Expand All
+                  </>
+                )}
+              </Button>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" size="sm">
+                    <Filter className="mr-2 h-4 w-4" />
+                    Filter
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-64">
+                  <div className="grid gap-4">
+                    <div className="space-y-2">
+                      <h4 className="font-medium leading-none">Global Filters</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Show or hide sections and updated items.
+                      </p>
+                    </div>
+                    <div className="grid gap-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="profileImage"
+                          checked={filters.profileImage}
+                          onCheckedChange={() => onFilterChange('profileImage')}
+                        />
+                        <Label htmlFor="profileImage">Profile Image</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="professionalStatement"
+                          checked={filters.professionalStatement}
+                          onCheckedChange={() =>
+                            onFilterChange('professionalStatement')
+                          }
+                        />
+                        <Label htmlFor="professionalStatement">
+                          Professional Statement
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="searchableKeywords"
+                          checked={filters.searchableKeywords}
+                          onCheckedChange={() =>
+                            onFilterChange('searchableKeywords')
+                          }
+                        />
+                        <Label htmlFor="searchableKeywords">
+                          Searchable Keywords
+                        </Label>
+                      </div>
+                    </div>
+                    <Separator />
+                    <div className="grid gap-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="showUpdated"
+                          checked={filters.showUpdated}
+                          onCheckedChange={() => onFilterChange('showUpdated')}
+                        />
+                        <Label htmlFor="showUpdated">Show Updated Cards</Label>
+                      </div>
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
+            </div>
+            <div className="space-y-6">
+              {processedProviders.map((provider) => (
+                <ProviderCard
+                  key={provider.provider_id}
+                  provider={provider}
+                  onSelectionChange={handleSelectionChange}
+                  onKeywordToggle={handleKeywordToggle}
+                  onKeywordSelectAll={handleKeywordSelectionAll}
+                  filters={filters}
+                  isUpdated={isProviderUpdated(provider)}
+                  isExpanded={allCardsExpanded}
+                />
+              ))}
+            </div>
           </div>
         )}
       </main>
