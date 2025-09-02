@@ -64,7 +64,7 @@ export default function Home() {
       if (sortBy === 'name-asc') {
         return nameA.localeCompare(nameB);
       } else {
-        return nameB.localeCompare(nameA);
+        return nameB.localeCompare(a.first_name);
       }
     });
 
@@ -405,7 +405,7 @@ export default function Home() {
           />
         ) : (
           <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
                <div>
                   <p className="text-sm text-muted-foreground">
                     {processedProviders.length} {processedProviders.length === 1 ? 'provider' : 'providers'}
@@ -414,7 +414,7 @@ export default function Home() {
               <div className="flex items-center gap-2">
 
               <Select value={sortBy} onValueChange={handleSortChange}>
-                <SelectTrigger className="w-[180px] h-9">
+                <SelectTrigger className="w-full md:w-[180px] h-9">
                   <ArrowDownAZ className="mr-2 h-4 w-4" />
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
@@ -424,7 +424,7 @@ export default function Home() {
                 </SelectContent>
               </Select>
 
-              <Button variant="outline" size="sm" onClick={handleToggleAllCards}>
+              <Button variant="outline" size="sm" onClick={handleToggleAllCards} className='hidden md:inline-flex'>
                 {allCardsExpanded ? (
                   <>
                     <ChevronsUpDown className="mr-2 h-4 w-4" />

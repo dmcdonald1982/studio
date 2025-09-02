@@ -20,7 +20,7 @@ const KeywordsReview: FC<KeywordsReviewProps> = ({
 }) => {
   return (
     <div>
-      <div className="flex justify-between items-center mb-2">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-2 gap-2">
         <h3 className="font-semibold">Proposed Keywords</h3>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => onSelectAll(true)}>
