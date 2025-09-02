@@ -26,7 +26,7 @@ const AppHeader: FC<AppHeaderProps> = ({
       <div className="flex items-center gap-3">
         <BrainCircuit className="w-8 h-8 text-primary" />
         <h1 className="text-lg md:text-2xl font-bold text-foreground">
-          DataClarity
+          Intelligent Provider Data Enrichment
         </h1>
       </div>
       {hasData && (
@@ -46,7 +46,7 @@ const AppHeader: FC<AppHeaderProps> = ({
           </Button>
           <Button onClick={onDownload} size="sm">
             <Download className="mr-0 md:mr-2 h-4 w-4" /> 
-            <span className="hidden md:inline">Download JSON</span>
+            <span className="hidden md:inline">Save Progress</span>
           </Button>
         </div>
       )}
