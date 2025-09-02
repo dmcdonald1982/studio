@@ -41,6 +41,9 @@ const PaginationControls: FC<PaginationControlsProps> = ({
     }
   };
 
+  const startItem = (currentPage - 1) * itemsPerPage + 1;
+  const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+
   return (
     <div className="fixed bottom-0 left-0 right-0 z-10 bg-background/80 backdrop-blur-sm border-t p-2 md:px-8">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -61,8 +64,15 @@ const PaginationControls: FC<PaginationControlsProps> = ({
             </SelectContent>
           </Select>
         </div>
+        <div className="flex-1 text-center text-sm text-muted-foreground">
+          {totalItems > 0 && (
+            <span>
+              Displaying {startItem}–{endItem} of {totalItems}
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-4">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground hidden md:block">
             Page {currentPage} of {totalPages}
           </p>
           <div className="flex items-center gap-1">

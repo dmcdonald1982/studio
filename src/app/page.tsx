@@ -560,7 +560,7 @@ export default function Home() {
               ))}
                <div className="h-24" />
             </div>
-             {processedProviders.length > itemsPerPage && (
+             {processedProviders.length > 0 && (
               <PaginationControls
                 totalItems={processedProviders.length}
                 itemsPerPage={itemsPerPage}
