@@ -77,7 +77,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
         </div>
         <div className="flex items-center gap-4">
           <p className="text-sm text-muted-foreground hidden md:block">
-            Page {totalItems > 0 ? currentPage : 0} of {totalPages === 0 && totalItems === 0 ? 0 : totalPages}
+            Page {totalItems > 0 ? currentPage : 1} of {totalPages}
           </p>
           <div className="flex items-center gap-1">
             <Button
