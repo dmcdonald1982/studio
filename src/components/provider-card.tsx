@@ -55,8 +55,8 @@ const DataFieldIndicator: FC<{ isUpdated: boolean }> = ({ isUpdated }) => (
     variant={isUpdated ? 'default' : 'secondary'}
     className={`border text-xs ${
       isUpdated
-        ? 'bg-accent text-accent-foreground'
-        : 'bg-secondary text-secondary-foreground'
+        ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+        : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
     }`}
   >
     {isUpdated ? 'Updated' : 'No Changes'}
@@ -127,8 +127,6 @@ const ProviderCard: FC<ProviderCardProps> = ({
     }
   };
   
-  const providerName = [provider.last_name, ', ', provider.first_name, provider.middle_name ? ` ${provider.middle_name}` : ''].join('');
-
   if (availableSections.length === 0) {
     return null;
   }
@@ -142,7 +140,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
         <div>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">
-              {providerName}
+              {[provider.last_name, ', ', provider.first_name, provider.middle_name ? ` ${provider.middle_name}` : ''].join('')}
             </CardTitle>
             {isUpdated && (
               <Badge variant="secondary" className="gap-1.5 pl-2">
