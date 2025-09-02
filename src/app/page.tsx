@@ -92,27 +92,6 @@ export default function Home() {
     return sorted;
   }, [providers, filters, sortBy]);
 
-  const filterCounts = useMemo(() => {
-    const baseProviders = providers.filter(p => providerHasContent(p, {
-        hideProfileImage: false,
-        hideProfessionalStatement: false,
-        hideSearchableKeywords: false,
-        hideUpdated: filters.hideUpdated
-    }));
-
-    const afterImage = baseProviders.filter(p => providerHasContent(p, {...filters, hideProfileImage: false}));
-    const afterStatement = baseProviders.filter(p => providerHasContent(p, {...filters, hideProfessionalStatement: false}));
-    const afterKeywords = baseProviders.filter(p => providerHasContent(p, {...filters, hideSearchableKeywords: false}));
-    const afterUpdated = providers.filter(p => providerHasContent(p, filters));
-
-    return {
-        hideProfileImage: afterImage.length,
-        hideProfessionalStatement: afterStatement.length,
-        hideSearchableKeywords: afterKeywords.length,
-        hideUpdated: afterUpdated.filter(p => isProviderUpdated(p)).length,
-    }
-}, [providers, filters]);
-
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
 
@@ -472,60 +451,48 @@ export default function Home() {
                 <PopoverContent className="w-80">
                   <div className="grid gap-4">
                     <div className="grid gap-2">
-                      <div className="flex items-center justify-between space-x-2">
-                         <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="hideProfileImage"
-                            checked={filters.hideProfileImage}
-                            onCheckedChange={() => handleFilterChange('hideProfileImage')}
-                          />
-                          <Label htmlFor="hideProfileImage">Hide Profile Image</Label>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{filterCounts.hideProfileImage}</span>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="hideProfileImage"
+                          checked={filters.hideProfileImage}
+                          onCheckedChange={() => handleFilterChange('hideProfileImage')}
+                        />
+                        <Label htmlFor="hideProfileImage">Hide Profile Image</Label>
                       </div>
-                      <div className="flex items-center justify-between space-x-2">
-                        <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="hideProfessionalStatement"
-                            checked={filters.hideProfessionalStatement}
-                            onCheckedChange={() =>
-                              handleFilterChange('hideProfessionalStatement')
-                            }
-                          />
-                          <Label htmlFor="hideProfessionalStatement">
-                            Hide Professional Statement
-                          </Label>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{filterCounts.hideProfessionalStatement}</span>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="hideProfessionalStatement"
+                          checked={filters.hideProfessionalStatement}
+                          onCheckedChange={() =>
+                            handleFilterChange('hideProfessionalStatement')
+                          }
+                        />
+                        <Label htmlFor="hideProfessionalStatement">
+                          Hide Professional Statement
+                        </Label>
                       </div>
-                      <div className="flex items-center justify-between space-x-2">
-                        <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="hideSearchableKeywords"
-                            checked={filters.hideSearchableKeywords}
-                            onCheckedChange={() =>
-                              handleFilterChange('hideSearchableKeywords')
-                            }
-                          />
-                          <Label htmlFor="hideSearchableKeywords">
-                            Hide Searchable Keywords
-                          </Label>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{filterCounts.hideSearchableKeywords}</span>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="hideSearchableKeywords"
+                          checked={filters.hideSearchableKeywords}
+                          onCheckedChange={() =>
+                            handleFilterChange('hideSearchableKeywords')
+                          }
+                        />
+                        <Label htmlFor="hideSearchableKeywords">
+                          Hide Searchable Keywords
+                        </Label>
                       </div>
                     </div>
                     <Separator />
                     <div className="grid gap-2">
-                      <div className="flex items-center justify-between space-x-2">
-                        <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="hideUpdated"
-                            checked={filters.hideUpdated}
-                            onCheckedChange={() => handleFilterChange('hideUpdated')}
-                          />
-                          <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{filterCounts.hideUpdated}</span>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="hideUpdated"
+                          checked={filters.hideUpdated}
+                          onCheckedChange={() => handleFilterChange('hideUpdated')}
+                        />
+                        <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
                       </div>
                     </div>
                   </div>
