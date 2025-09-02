@@ -20,7 +20,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Filter, ArrowDownAZ, X, ChevronRight, Info } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { ToastAction } from "@/components/ui/toast"
 
 
 export type SortByType = 'name-asc' | 'name-desc';
@@ -238,7 +237,6 @@ export default function Home() {
       toast({
         title: 'Success!',
         description: `Loaded ${processedData.length} provider records for review.`,
-        action: <ToastAction altText="Dismiss">Dismiss</ToastAction>,
       });
     } catch (error) {
       const errorMessage =
