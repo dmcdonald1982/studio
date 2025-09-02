@@ -54,8 +54,29 @@ export default function Home() {
     );
   };
 
+  const providerHasContent = (provider: ProviderWithSelections, currentFilters: Filters): boolean => {
+    if (!currentFilters.hideProfileImage && (provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0)) {
+        return true;
+    }
+    if (!currentFilters.hideProfessionalStatement && (provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0)) {
+        return true;
+    }
+    if (!currentFilters.hideSearchableKeywords && (provider.data_for_review.searchable_keywords?.length ?? 0) > 0) {
+        return true;
+    }
+    return false;
+  };
+
   const processedProviders = useMemo(() => {
-    let sorted = [...providers].sort((a, b) => {
+    let filtered = [...providers];
+
+    if (filters.hideUpdated) {
+      filtered = filtered.filter((p) => !isProviderUpdated(p));
+    }
+    
+    filtered = filtered.filter((p) => providerHasContent(p, filters));
+
+    let sorted = filtered.sort((a, b) => {
       const nameA =
         `${a.last_name} ${a.first_name} ${a.middle_name || ''}`.trim();
       const nameB =
@@ -67,13 +88,9 @@ export default function Home() {
         return nameB.localeCompare(nameA);
       }
     });
-
-    if (filters.hideUpdated) {
-      sorted = sorted.filter((p) => !isProviderUpdated(p));
-    }
     
     return sorted;
-  }, [providers, filters.hideUpdated, sortBy]);
+  }, [providers, filters, sortBy]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -547,3 +564,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

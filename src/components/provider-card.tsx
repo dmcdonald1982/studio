@@ -66,16 +66,16 @@ const ProviderCard: FC<ProviderCardProps> = ({
 
   const availableSections = useMemo(() => {
     const sections: string[] = [];
-    if (!filters.hideProfileImage && (provider.data_for_review.image_url?.current || provider.data_for_review.image_url?.proposed_updates.length > 0))
+    if (!filters.hideProfileImage && (provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0))
       sections.push('image_url');
     if (
       !filters.hideProfessionalStatement &&
-      (provider.data_for_review.professional_statement?.current || provider.data_for_review.professional_statement?.proposed_updates.length > 0)
+      (provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0)
     )
       sections.push('professional_statement');
     if (
       !filters.hideSearchableKeywords &&
-      provider.data_for_review.searchable_keywords?.length > 0
+      (provider.data_for_review.searchable_keywords?.length ?? 0) > 0
     )
       sections.push('searchable_keywords');
     return sections;
@@ -242,3 +242,5 @@ const ProviderCard: FC<ProviderCardProps> = ({
 };
 
 export default ProviderCard;
+
+    
