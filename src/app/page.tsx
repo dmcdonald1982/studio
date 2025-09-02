@@ -448,7 +448,7 @@ export default function Home() {
                     Filter
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-80">
+                <PopoverContent className="w-auto">
                   <div className="grid gap-4">
                     <div className="grid gap-2">
                       <div className="flex items-center space-x-2">
