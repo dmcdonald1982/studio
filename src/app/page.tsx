@@ -47,9 +47,11 @@ export default function Home() {
 
   const handleFilterChange = (filter: keyof Filters) => {
     setFilters((prev) => ({ ...prev, [filter]: !prev[filter] }));
+    setCurrentPage(1);
   };
   const handleSortChange = (value: SortByType) => {
     setSortBy(value);
+    setCurrentPage(1);
   };
 
   const isProviderUpdated = (provider: ProviderWithSelections): boolean => {
@@ -579,3 +581,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
