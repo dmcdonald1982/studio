@@ -27,7 +27,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
   onPageChange,
   onItemsPerPageChange,
 }) => {
-  const totalPages = totalItems > 0 ? Math.ceil(totalItems / itemsPerPage) : 0;
+  const totalPages = Math.ceil(totalItems / itemsPerPage) || 0;
 
   const handlePrevPage = () => {
     if (currentPage > 1) {
@@ -77,7 +77,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
         </div>
         <div className="flex items-center gap-4">
           <p className="text-sm text-muted-foreground hidden md:block">
-            Page {totalPages > 0 ? currentPage : 0} of {totalPages}
+            Page {totalItems > 0 ? currentPage : 0} of {totalPages}
           </p>
           <div className="flex items-center gap-1">
             <Button
