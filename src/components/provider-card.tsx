@@ -66,11 +66,11 @@ const ProviderCard: FC<ProviderCardProps> = ({
 
   const availableSections = useMemo(() => {
     const sections: string[] = [];
-    if (!filters.hideProfileImage && provider.data_for_review.image_url)
+    if (!filters.hideProfileImage && (provider.data_for_review.image_url?.current || provider.data_for_review.image_url?.proposed_updates.length > 0))
       sections.push('image_url');
     if (
       !filters.hideProfessionalStatement &&
-      provider.data_for_review.professional_statement
+      (provider.data_for_review.professional_statement?.current || provider.data_for_review.professional_statement?.proposed_updates.length > 0)
     )
       sections.push('professional_statement');
     if (
@@ -149,7 +149,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
           value={openSections}
           onValueChange={setOpenSections}
         >
-          {!filters.hideProfileImage && provider.data_for_review.image_url && (
+          {availableSections.includes('image_url') && (
             <AccordionItem value="image_url" className="border-b-0">
               <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
@@ -169,8 +169,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
             </AccordionItem>
           )}
 
-          {!filters.hideProfessionalStatement &&
-            provider.data_for_review.professional_statement && (
+          {availableSections.includes('professional_statement') && (
               <AccordionItem
                 value="professional_statement"
                 className="border-b-0"
@@ -199,8 +198,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
               </AccordionItem>
             )}
 
-          {!filters.hideSearchableKeywords &&
-            provider.data_for_review.searchable_keywords?.length > 0 && (
+          {availableSections.includes('searchable_keywords') && (
               <AccordionItem
                 value="searchable_keywords"
                 className="border-b-0"

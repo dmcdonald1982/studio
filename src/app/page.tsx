@@ -64,7 +64,7 @@ export default function Home() {
       if (sortBy === 'name-asc') {
         return nameA.localeCompare(nameB);
       } else {
-        return nameB.localeCompare(nameA.first_name);
+        return nameB.localeCompare(nameA);
       }
     });
 
@@ -93,10 +93,10 @@ export default function Home() {
 
       if (!p.npi) throw new Error('Provider is missing npi');
 
-      const imageSuggestions = suggestions.image_suggestions;
+      const imageSuggestions = suggestions?.image_suggestions;
       const statementSuggestions =
-        suggestions.professional_statement_suggestions;
-      const keywordSuggestions = suggestions.clinical_keyword_suggestions;
+        suggestions?.professional_statement_suggestions;
+      const keywordSuggestions = suggestions?.clinical_keyword_suggestions;
 
       const provider: Provider = {
         provider_id: p.npi,
@@ -105,19 +105,21 @@ export default function Home() {
         last_name: p.last_name,
         data_for_review: {
           image_url: {
-            current: imageSuggestions.internal_image_url,
-            proposed_updates: imageSuggestions.suggested_images.map((img) => ({
-              value: img.image_url,
-              confidence_score: img.confidence_score,
-              source: img.data_source_url,
-              rationale: '', // New schema does not have rationale for images
-              selected: img.approved,
-            })),
+            current: imageSuggestions?.internal_image_url ?? null,
+            proposed_updates:
+              imageSuggestions?.suggested_images?.map((img) => ({
+                value: img.image_url,
+                confidence_score: img.confidence_score,
+                source: img.data_source_url,
+                rationale: '', // New schema does not have rationale for images
+                selected: img.approved,
+              })) ?? [],
           },
           professional_statement: {
-            current: statementSuggestions.internal_professional_statement,
+            current:
+              statementSuggestions?.internal_professional_statement ?? null,
             proposed_updates:
-              statementSuggestions.suggested_professional_statements.map(
+              statementSuggestions?.suggested_professional_statements?.map(
                 (stmt) => ({
                   value: stmt.statement,
                   confidence_score: stmt.confidence_score,
@@ -125,18 +127,19 @@ export default function Home() {
                   rationale: '', // New schema does not have rationale for statements
                   selected: stmt.approved,
                 })
-              ),
+              ) ?? [],
           },
-          searchable_keywords: keywordSuggestions.map((kw) => ({
-            current: kw.internal_keyword,
-            proposed_updates: kw.suggested_keywords.map((sug) => ({
-              value: sug.keyword,
-              confidence_score: sug.confidence_score,
-              source: sug.data_source_urls,
-              rationale: sug.rationale,
-              selected: sug.approved,
-            })),
-          })),
+          searchable_keywords:
+            keywordSuggestions?.map((kw) => ({
+              current: kw.internal_keyword,
+              proposed_updates: kw.suggested_keywords.map((sug) => ({
+                value: sug.keyword,
+                confidence_score: sug.confidence_score,
+                source: sug.data_source_urls,
+                rationale: sug.rationale,
+                selected: sug.approved,
+              })),
+            })) ?? [],
         },
       };
 
@@ -321,7 +324,7 @@ export default function Home() {
                   data_source_urls: Array.isArray(update.source)
                     ? update.source
                     : [update.source],
-                  confidence_score: update.confidence_score,
+                  confidence_score: update.confidence_score as number,
                   approved: index === approvedStatementIndex,
                 })
               ),
@@ -335,7 +338,7 @@ export default function Home() {
                   data_source_url: Array.isArray(update.source)
                     ? update.source[0]
                     : update.source,
-                  confidence_score: update.confidence_score,
+                  confidence_score: update.confidence_score as number,
                   approved: index === approvedImageIndex,
                 })
               ),
@@ -350,7 +353,7 @@ export default function Home() {
                     data_source_urls: Array.isArray(update.source)
                       ? update.source
                       : [update.source],
-                    confidence_score: update.confidence_score,
+                    confidence_score: update.confidence_score as number,
                     rationale: update.rationale,
                     approved: !!update.selected,
                   })
@@ -414,7 +417,7 @@ export default function Home() {
               </div>
               <div className="flex items-center gap-2">
 
-              <Select value={sortBy} onValueChange={handleSortChange}>
+              <Select value={sortBy} onValueChange={(value) => handleSortChange(value as SortByType)}>
                 <SelectTrigger className="w-full md:w-[180px] h-9">
                   <ArrowDownAZ className="mr-2 h-4 w-4" />
                   <SelectValue placeholder="Sort by" />
