@@ -66,15 +66,15 @@ const ProviderCard: FC<ProviderCardProps> = ({
 
   const availableSections = useMemo(() => {
     const sections: string[] = [];
-    if (filters.profileImage && provider.data_for_review.image_url)
+    if (!filters.hideProfileImage && provider.data_for_review.image_url)
       sections.push('image_url');
     if (
-      filters.professionalStatement &&
+      !filters.hideProfessionalStatement &&
       provider.data_for_review.professional_statement
     )
       sections.push('professional_statement');
     if (
-      filters.searchableKeywords &&
+      !filters.hideSearchableKeywords &&
       provider.data_for_review.searchable_keywords?.length > 0
     )
       sections.push('searchable_keywords');
@@ -149,7 +149,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
           value={openSections}
           onValueChange={setOpenSections}
         >
-          {filters.profileImage && provider.data_for_review.image_url && (
+          {!filters.hideProfileImage && provider.data_for_review.image_url && (
             <AccordionItem value="image_url" className="border-b-0">
               <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
@@ -169,7 +169,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
             </AccordionItem>
           )}
 
-          {filters.professionalStatement &&
+          {!filters.hideProfessionalStatement &&
             provider.data_for_review.professional_statement && (
               <AccordionItem
                 value="professional_statement"
@@ -199,7 +199,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
               </AccordionItem>
             )}
 
-          {filters.searchableKeywords &&
+          {!filters.hideSearchableKeywords &&
             provider.data_for_review.searchable_keywords?.length > 0 && (
               <AccordionItem
                 value="searchable_keywords"

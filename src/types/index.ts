@@ -101,8 +101,8 @@ export interface InputSchema {
 }
 
 export interface Filters {
-  profileImage: boolean;
-  professionalStatement: boolean;
-  searchableKeywords: boolean;
-  showUpdated: boolean;
+  hideProfileImage: boolean;
+  hideProfessionalStatement: boolean;
+  hideSearchableKeywords: boolean;
+  hideUpdated: boolean;
 }

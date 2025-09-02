@@ -26,10 +26,10 @@ export default function Home() {
   const [providers, setProviders] = useState<ProviderWithSelections[]>([]);
   const { toast } = useToast();
   const [filters, setFilters] = useState<Filters>({
-    profileImage: true,
-    professionalStatement: true,
-    searchableKeywords: true,
-    showUpdated: true,
+    hideProfileImage: false,
+    hideProfessionalStatement: false,
+    hideSearchableKeywords: false,
+    hideUpdated: false,
   });
   const [allCardsExpanded, setAllCardsExpanded] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortByType>('name-asc');
@@ -55,7 +55,7 @@ export default function Home() {
   };
 
   const processedProviders = useMemo(() => {
-    const sorted = [...providers].sort((a, b) => {
+    let sorted = [...providers].sort((a, b) => {
       const nameA =
         `${a.last_name} ${a.first_name} ${a.middle_name || ''}`.trim();
       const nameB =
@@ -64,15 +64,16 @@ export default function Home() {
       if (sortBy === 'name-asc') {
         return nameA.localeCompare(nameB);
       } else {
-        return nameB.localeCompare(a.first_name);
+        return nameB.localeCompare(nameA.first_name);
       }
     });
 
-    if (filters.showUpdated) {
-      return sorted;
+    if (filters.hideUpdated) {
+      sorted = sorted.filter((p) => !isProviderUpdated(p));
     }
-    return sorted.filter((p) => !isProviderUpdated(p));
-  }, [providers, filters.showUpdated, sortBy]);
+    
+    return sorted;
+  }, [providers, filters.hideUpdated, sortBy]);
 
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
@@ -199,10 +200,10 @@ export default function Home() {
   const handleReset = () => {
     setProviders([]);
     setFilters({
-      profileImage: true,
-      professionalStatement: true,
-      searchableKeywords: true,
-      showUpdated: true,
+      hideProfileImage: false,
+      hideProfessionalStatement: false,
+      hideSearchableKeywords: false,
+      hideUpdated: false,
     });
     setSortBy('name-asc');
   };
@@ -383,10 +384,10 @@ export default function Home() {
   
   const appliedFilters = useMemo(() => {
     const applied: {key: keyof Filters, label: string}[] = [];
-    if (!filters.profileImage) applied.push({key: 'profileImage', label: 'Hiding Profile Image'});
-    if (!filters.professionalStatement) applied.push({key: 'professionalStatement', label: 'Hiding Professional Statement'});
-    if (!filters.searchableKeywords) applied.push({key: 'searchableKeywords', label: 'Hiding Searchable Keywords'});
-    if (!filters.showUpdated) applied.push({key: 'showUpdated', label: 'Hiding Updated Cards'});
+    if (filters.hideProfileImage) applied.push({key: 'hideProfileImage', label: 'Hiding Profile Image'});
+    if (filters.hideProfessionalStatement) applied.push({key: 'hideProfessionalStatement', label: 'Hiding Professional Statement'});
+    if (filters.hideSearchableKeywords) applied.push({key: 'hideSearchableKeywords', label: 'Hiding Searchable Keywords'});
+    if (filters.hideUpdated) applied.push({key: 'hideUpdated', label: 'Hiding Updated Cards'});
     return applied;
   }, [filters]);
 
@@ -449,40 +450,40 @@ export default function Home() {
                     <div className="space-y-2">
                       <h4 className="font-medium leading-none">Global Filters</h4>
                       <p className="text-sm text-muted-foreground">
-                        Show or hide sections and updated items.
+                        Hide sections and updated items.
                       </p>
                     </div>
                     <div className="grid gap-2">
                       <div className="flex items-center space-x-2">
                         <Checkbox
-                          id="profileImage"
-                          checked={filters.profileImage}
-                          onCheckedChange={() => handleFilterChange('profileImage')}
+                          id="hideProfileImage"
+                          checked={filters.hideProfileImage}
+                          onCheckedChange={() => handleFilterChange('hideProfileImage')}
                         />
-                        <Label htmlFor="profileImage">Profile Image</Label>
+                        <Label htmlFor="hideProfileImage">Hide Profile Image</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
-                          id="professionalStatement"
-                          checked={filters.professionalStatement}
+                          id="hideProfessionalStatement"
+                          checked={filters.hideProfessionalStatement}
                           onCheckedChange={() =>
-                            handleFilterChange('professionalStatement')
+                            handleFilterChange('hideProfessionalStatement')
                           }
                         />
-                        <Label htmlFor="professionalStatement">
-                          Professional Statement
+                        <Label htmlFor="hideProfessionalStatement">
+                          Hide Professional Statement
                         </Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
-                          id="searchableKeywords"
-                          checked={filters.searchableKeywords}
+                          id="hideSearchableKeywords"
+                          checked={filters.hideSearchableKeywords}
                           onCheckedChange={() =>
-                            handleFilterChange('searchableKeywords')
+                            handleFilterChange('hideSearchableKeywords')
                           }
                         />
-                        <Label htmlFor="searchableKeywords">
-                          Searchable Keywords
+                        <Label htmlFor="hideSearchableKeywords">
+                          Hide Searchable Keywords
                         </Label>
                       </div>
                     </div>
@@ -490,11 +491,11 @@ export default function Home() {
                     <div className="grid gap-2">
                       <div className="flex items-center space-x-2">
                         <Checkbox
-                          id="showUpdated"
-                          checked={filters.showUpdated}
-                          onCheckedChange={() => handleFilterChange('showUpdated')}
+                          id="hideUpdated"
+                          checked={filters.hideUpdated}
+                          onCheckedChange={() => handleFilterChange('hideUpdated')}
                         />
-                        <Label htmlFor="showUpdated">Show Updated Cards</Label>
+                        <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
                       </div>
                     </div>
                   </div>
