@@ -430,7 +430,7 @@ export default function Home() {
         onToggleAllCards={handleToggleAllCards}
         allCardsExpanded={allCardsExpanded}
       />
-      <main className="flex-grow p-4 md:p-8 pb-20">
+      <main className="flex-grow p-4 md:p-8 pb-24">
         {providers.length === 0 ? (
           <DataUploader
             onDataLoad={handleDataLoad}
