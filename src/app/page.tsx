@@ -116,7 +116,7 @@ export default function Home() {
       if (sortBy === 'name-asc') {
         return nameA.localeCompare(nameB);
       } else {
-        return nameB.localeCompare(a);
+        return nameB.localeCompare(nameA);
       }
     });
     
@@ -655,5 +655,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
