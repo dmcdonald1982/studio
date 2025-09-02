@@ -55,8 +55,8 @@ const DataFieldIndicator: FC<{ isUpdated: boolean }> = ({ isUpdated }) => (
     variant={isUpdated ? 'default' : 'secondary'}
     className={`border text-xs ${
       isUpdated
-        ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-        : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
+        ? 'bg-primary text-primary-foreground'
+        : ''
     }`}
   >
     {isUpdated ? 'Updated' : 'No Changes'}
@@ -163,7 +163,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
             <AccordionItem value="image_url" className="border-b-0">
               <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                 <div className="flex items-center gap-3">
-                  <Image className="w-5 h-5 text-primary" />
+                  <Image className="w-5 h-5" />
                   Profile Image
                 </div>
                 <DataFieldIndicator isUpdated={isImageUrlUpdated} />
@@ -187,7 +187,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
               >
                 <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                   <div className="flex items-center gap-3">
-                    <FileText className="w-5 h-5 text-primary" />
+                    <FileText className="w-5 h-5" />
                     Professional Statement
                   </div>
                   <DataFieldIndicator isUpdated={isProfessionalStatementUpdated} />
@@ -217,7 +217,7 @@ const ProviderCard: FC<ProviderCardProps> = ({
               >
                 <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:bg-secondary/50 data-[state=open]:bg-secondary/50 border-b">
                   <div className="flex items-center gap-3">
-                    <Tags className="w-5 h-5 text-primary" />
+                    <Tags className="w-5 h-5" />
                     Searchable Keywords
                   </div>
                   <DataFieldIndicator isUpdated={isKeywordsUpdated} />
