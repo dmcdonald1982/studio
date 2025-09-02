@@ -27,7 +27,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
   onPageChange,
   onItemsPerPageChange,
 }) => {
-  const totalPages = Math.ceil(totalItems / itemsPerPage) || 0;
+  const totalPages = totalItems > 0 ? Math.ceil(totalItems / itemsPerPage) : 0;
 
   const handlePrevPage = () => {
     if (currentPage > 1) {
