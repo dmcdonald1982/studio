@@ -105,4 +105,5 @@ export interface Filters {
   hideProfessionalStatement: boolean;
   hideSearchableKeywords: boolean;
   hideUnchanged: boolean;
+  hideUpdated: boolean;
 }

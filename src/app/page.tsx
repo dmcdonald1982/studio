@@ -31,6 +31,7 @@ export default function Home() {
     hideProfessionalStatement: false,
     hideSearchableKeywords: false,
     hideUnchanged: false,
+    hideUpdated: false,
   });
   const [allCardsExpanded, setAllCardsExpanded] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortByType>('name-asc');
@@ -77,10 +78,17 @@ export default function Home() {
 
   const processedProviders = useMemo(() => {
     let filtered = [...providers];
+
+    const updatedProviders = new Set(filtered.filter(isProviderUpdated).map(p => p.provider_id));
+
     if (filters.hideUnchanged) {
-      filtered = filtered.filter((p) => isProviderUpdated(p));
+      filtered = filtered.filter((p) => updatedProviders.has(p.provider_id));
     }
     
+    if (filters.hideUpdated) {
+        filtered = filtered.filter((p) => !updatedProviders.has(p.provider_id));
+    }
+
     filtered = filtered.filter((p) => providerHasContent(p, filters));
 
     let sorted = filtered.sort((a, b) => {
@@ -237,6 +245,7 @@ export default function Home() {
       hideProfessionalStatement: false,
       hideSearchableKeywords: false,
       hideUnchanged: false,
+      hideUpdated: false,
     });
     setSortBy('name-asc');
     setCurrentPage(1);
@@ -423,6 +432,7 @@ export default function Home() {
     if (filters.hideProfessionalStatement) applied.push({key: 'hideProfessionalStatement', label: 'Hiding Professional Statement'});
     if (filters.hideSearchableKeywords) applied.push({key: 'hideSearchableKeywords', label: 'Hiding Searchable Keywords'});
     if (filters.hideUnchanged) applied.push({key: 'hideUnchanged', label: 'Hiding Unchanged Cards'});
+    if (filters.hideUpdated) applied.push({key: 'hideUpdated', label: 'Hiding Updated Cards'});
     return applied;
   }, [filters]);
 
@@ -508,6 +518,14 @@ export default function Home() {
                           onCheckedChange={() => handleFilterChange('hideUnchanged')}
                         />
                         <Label htmlFor="hideUnchanged">Hide Unchanged Cards</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="hideUpdated"
+                          checked={filters.hideUpdated}
+                          onCheckedChange={() => handleFilterChange('hideUpdated')}
+                        />
+                        <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
                       </div>
                     </div>
                   </div>
