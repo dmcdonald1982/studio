@@ -74,22 +74,44 @@ const ProviderCard: FC<ProviderCardProps> = ({
 }) => {
   const [openSections, setOpenSections] = useState<string[]>([]);
 
+  const isImageUrlUpdated = provider.selections.imageUrl !== 'no-change';
+  const isProfessionalStatementUpdated = provider.selections.professionalStatement !== 'no-change';
+  const isKeywordsUpdated = provider.data_for_review.searchable_keywords.some(
+    (group) => group.proposed_updates.some((update) => update.selected)
+  );
+
   const availableSections = useMemo(() => {
     const sections: string[] = [];
-    if (!filters.hideProfileImage && (provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0))
-      sections.push('image_url');
-    if (
-      !filters.hideProfessionalStatement &&
-      (provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0)
-    )
-      sections.push('professional_statement');
-    if (
-      !filters.hideSearchableKeywords &&
-      (provider.data_for_review.searchable_keywords?.length ?? 0) > 0
-    )
-      sections.push('searchable_keywords');
+
+    const hasImageUrl = provider.data_for_review.image_url?.current || (provider.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0;
+    if (!filters.hideProfileImage && hasImageUrl) {
+        if (!filters.hideUpdated || !isImageUrlUpdated) {
+            if (!filters.hideUnchanged || isImageUrlUpdated) {
+                sections.push('image_url');
+            }
+        }
+    }
+
+    const hasStatement = provider.data_for_review.professional_statement?.current || (provider.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0;
+    if (!filters.hideProfessionalStatement && hasStatement) {
+        if (!filters.hideUpdated || !isProfessionalStatementUpdated) {
+            if (!filters.hideUnchanged || isProfessionalStatementUpdated) {
+                sections.push('professional_statement');
+            }
+        }
+    }
+    
+    const hasKeywords = (provider.data_for_review.searchable_keywords?.length ?? 0) > 0;
+    if (!filters.hideSearchableKeywords && hasKeywords) {
+        if (!filters.hideUpdated || !isKeywordsUpdated) {
+            if (!filters.hideUnchanged || isKeywordsUpdated) {
+                sections.push('searchable_keywords');
+            }
+        }
+    }
+
     return sections;
-  }, [provider, filters]);
+  }, [provider, filters, isImageUrlUpdated, isProfessionalStatementUpdated, isKeywordsUpdated]);
 
   useEffect(() => {
     if (isExpanded) {
@@ -113,11 +135,9 @@ const ProviderCard: FC<ProviderCardProps> = ({
   
   const providerName = [provider.last_name, ', ', provider.first_name, provider.middle_name ? ` ${provider.middle_name}` : ''].join('');
 
-  const isImageUrlUpdated = provider.selections.imageUrl !== 'no-change';
-  const isProfessionalStatementUpdated = provider.selections.professionalStatement !== 'no-change';
-  const isKeywordsUpdated = provider.data_for_review.searchable_keywords.some(
-    (group) => group.proposed_updates.some((update) => update.selected)
-  );
+  if (availableSections.length === 0) {
+    return null;
+  }
 
   return (
     <Card className="overflow-hidden shadow-none border">

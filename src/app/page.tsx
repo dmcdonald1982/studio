@@ -79,16 +79,6 @@ export default function Home() {
   const processedProviders = useMemo(() => {
     let filtered = [...providers];
 
-    const updatedProviders = new Set(filtered.filter(isProviderUpdated).map(p => p.provider_id));
-
-    if (filters.hideUnchanged) {
-      filtered = filtered.filter((p) => updatedProviders.has(p.provider_id));
-    }
-    
-    if (filters.hideUpdated) {
-        filtered = filtered.filter((p) => !updatedProviders.has(p.provider_id));
-    }
-
     filtered = filtered.filter((p) => providerHasContent(p, filters));
 
     let sorted = filtered.sort((a, b) => {
@@ -444,7 +434,7 @@ export default function Home() {
         onToggleAllCards={handleToggleAllCards}
         allCardsExpanded={allCardsExpanded}
       />
-      <main className="flex-grow p-4 md:p-8">
+      <main className="flex-grow p-4 md:p-8 pb-32">
         {providers.length === 0 ? (
           <DataUploader
             onDataLoad={handleDataLoad}
