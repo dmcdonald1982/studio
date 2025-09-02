@@ -27,7 +27,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
   onPageChange,
   onItemsPerPageChange,
 }) => {
-  const totalPages = totalItems > 0 ? Math.ceil(totalItems / itemsPerPage) : 0;
+  const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
 
   const handlePrevPage = () => {
     if (currentPage > 1) {
@@ -77,14 +77,14 @@ const PaginationControls: FC<PaginationControlsProps> = ({
         </div>
         <div className="flex items-center gap-4">
           <p className="text-sm text-muted-foreground hidden md:block">
-            Page {totalItems > 0 ? currentPage : 0} of {totalPages}
+            Page {totalItems > 0 ? currentPage : 0} of {totalPages === 0 && totalItems === 0 ? 0 : totalPages}
           </p>
           <div className="flex items-center gap-1">
             <Button
               variant="outline"
               size="sm"
               onClick={handlePrevPage}
-              disabled={currentPage === 1 || totalPages === 0}
+              disabled={currentPage === 1 || totalItems === 0}
               className="h-8 w-8 p-0"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -94,7 +94,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
               variant="outline"
               size="sm"
               onClick={handleNextPage}
-              disabled={currentPage === totalPages || totalPages === 0}
+              disabled={currentPage === totalPages || totalItems === 0}
               className="h-8 w-8 p-0"
             >
               <ChevronRight className="h-4 w-4" />

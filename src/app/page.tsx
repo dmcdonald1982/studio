@@ -522,8 +522,7 @@ export default function Home() {
                           checked={filters.hideUpdated}
                           onCheckedChange={() => handleFilterChange('hideUpdated')}
                         />
-                        <Label htmlFor="hideUpdated">Hide Updated Fields</Label>
-                      </div>
+                        <Label htmlFor="hideUpdated">Hide Updated Fields</Label>                      </div>
                     </div>
                     <Separator />
                     <div className="grid gap-2">
@@ -589,7 +588,7 @@ export default function Home() {
                <div className="h-24" />
             </div>
              <PaginationControls
-                totalItems={paginatedProviders.length}
+                totalItems={processedProviders.length}
                 itemsPerPage={itemsPerPage}
                 currentPage={currentPage}
                 onPageChange={setCurrentPage}
