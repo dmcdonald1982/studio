@@ -16,7 +16,8 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Filter, ChevronsUpDown, ChevronsDownUp, ArrowDownAZ } from 'lucide-react';
+import { Filter, ChevronsUpDown, ChevronsDownUp, ArrowDownAZ, X } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 
 export type SortByType = 'name-asc' | 'name-desc';
@@ -379,6 +380,15 @@ export default function Home() {
       description: 'Your approved_data.json file is downloading.',
     });
   };
+  
+  const appliedFilters = useMemo(() => {
+    const applied: {key: keyof Filters, label: string}[] = [];
+    if (!filters.profileImage) applied.push({key: 'profileImage', label: 'Hiding Profile Image'});
+    if (!filters.professionalStatement) applied.push({key: 'professionalStatement', label: 'Hiding Professional Statement'});
+    if (!filters.searchableKeywords) applied.push({key: 'searchableKeywords', label: 'Hiding Searchable Keywords'});
+    if (!filters.showUpdated) applied.push({key: 'showUpdated', label: 'Hiding Updated Cards'});
+    return applied;
+  }, [filters]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -395,7 +405,7 @@ export default function Home() {
           />
         ) : (
           <div>
-            <div className="flex items-center justify-between gap-2 mb-6">
+            <div className="flex items-center justify-between gap-2 mb-2">
                <div>
                   <p className="text-sm text-muted-foreground">
                     {processedProviders.length} {processedProviders.length === 1 ? 'provider' : 'providers'}
@@ -492,6 +502,26 @@ export default function Home() {
               </Popover>
               </div>
             </div>
+
+            {appliedFilters.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-6">
+                {appliedFilters.map((filter) => (
+                  <Badge key={filter.key} variant="secondary" className="pr-1">
+                    {filter.label}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="ml-1 h-5 w-5"
+                      onClick={() => handleFilterChange(filter.key)}
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </Badge>
+                ))}
+              </div>
+            )}
+
+
             <div className="space-y-6">
               {processedProviders.map((provider) => (
                 <ProviderCard
