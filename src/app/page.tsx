@@ -92,6 +92,44 @@ export default function Home() {
     return sorted;
   }, [providers, filters, sortBy]);
 
+    const filterCounts = useMemo(() => {
+    const getFilteredProviders = (excludeFilter?: keyof Filters) => {
+      let tempFiltered = [...providers];
+
+      const activeFilters = { ...filters };
+      if (excludeFilter) {
+        activeFilters[excludeFilter] = false;
+      }
+
+      if (activeFilters.hideUpdated) {
+        tempFiltered = tempFiltered.filter(p => !isProviderUpdated(p));
+      }
+      
+      tempFiltered = tempFiltered.filter(p => providerHasContent(p, activeFilters));
+
+      return tempFiltered;
+    };
+  
+    const baseProvidersForImage = getFilteredProviders('hideProfileImage');
+    const imageCount = baseProvidersForImage.filter(p => (p.data_for_review.image_url?.current || (p.data_for_review.image_url?.proposed_updates?.length ?? 0) > 0)).length;
+
+    const baseProvidersForStatement = getFilteredProviders('hideProfessionalStatement');
+    const statementCount = baseProvidersForStatement.filter(p => (p.data_for_review.professional_statement?.current || (p.data_for_review.professional_statement?.proposed_updates?.length ?? 0) > 0)).length;
+
+    const baseProvidersForKeywords = getFilteredProviders('hideSearchableKeywords');
+    const keywordsCount = baseProvidersForKeywords.filter(p => (p.data_for_review.searchable_keywords?.length ?? 0) > 0).length;
+
+    const baseProvidersForUpdated = getFilteredProviders('hideUpdated');
+    const updatedCount = baseProvidersForUpdated.filter(p => isProviderUpdated(p)).length;
+
+    return {
+      hideProfileImage: filters.hideProfileImage ? processedProviders.length : imageCount,
+      hideProfessionalStatement: filters.hideProfessionalStatement ? processedProviders.length : statementCount,
+      hideSearchableKeywords: filters.hideSearchableKeywords ? processedProviders.length : keywordsCount,
+      hideUpdated: filters.hideUpdated ? processedProviders.length : updatedCount,
+    };
+  }, [providers, filters, processedProviders.length]);
+
   const processData = (jsonString: string): ProviderWithSelections[] => {
     const data: InputSchema = JSON.parse(jsonString);
 
@@ -448,7 +486,7 @@ export default function Home() {
                     Filter
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-64">
+                <PopoverContent className="w-80">
                   <div className="grid gap-4">
                     <div className="space-y-2">
                       <h4 className="font-medium leading-none">Global Filters</h4>
@@ -457,48 +495,60 @@ export default function Home() {
                       </p>
                     </div>
                     <div className="grid gap-2">
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="hideProfileImage"
-                          checked={filters.hideProfileImage}
-                          onCheckedChange={() => handleFilterChange('hideProfileImage')}
-                        />
-                        <Label htmlFor="hideProfileImage">Hide Profile Image</Label>
+                      <div className="flex items-center justify-between space-x-2">
+                         <div className="flex items-center space-x-2">
+                          <Checkbox
+                            id="hideProfileImage"
+                            checked={filters.hideProfileImage}
+                            onCheckedChange={() => handleFilterChange('hideProfileImage')}
+                          />
+                          <Label htmlFor="hideProfileImage">Hide Profile Image</Label>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{filterCounts.hideProfileImage}</span>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="hideProfessionalStatement"
-                          checked={filters.hideProfessionalStatement}
-                          onCheckedChange={() =>
-                            handleFilterChange('hideProfessionalStatement')
-                          }
-                        />
-                        <Label htmlFor="hideProfessionalStatement">
-                          Hide Professional Statement
-                        </Label>
+                      <div className="flex items-center justify-between space-x-2">
+                        <div className="flex items-center space-x-2">
+                          <Checkbox
+                            id="hideProfessionalStatement"
+                            checked={filters.hideProfessionalStatement}
+                            onCheckedChange={() =>
+                              handleFilterChange('hideProfessionalStatement')
+                            }
+                          />
+                          <Label htmlFor="hideProfessionalStatement">
+                            Hide Professional Statement
+                          </Label>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{filterCounts.hideProfessionalStatement}</span>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="hideSearchableKeywords"
-                          checked={filters.hideSearchableKeywords}
-                          onCheckedChange={() =>
-                            handleFilterChange('hideSearchableKeywords')
-                          }
-                        />
-                        <Label htmlFor="hideSearchableKeywords">
-                          Hide Searchable Keywords
-                        </Label>
+                      <div className="flex items-center justify-between space-x-2">
+                        <div className="flex items-center space-x-2">
+                          <Checkbox
+                            id="hideSearchableKeywords"
+                            checked={filters.hideSearchableKeywords}
+                            onCheckedChange={() =>
+                              handleFilterChange('hideSearchableKeywords')
+                            }
+                          />
+                          <Label htmlFor="hideSearchableKeywords">
+                            Hide Searchable Keywords
+                          </Label>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{filterCounts.hideSearchableKeywords}</span>
                       </div>
                     </div>
                     <Separator />
                     <div className="grid gap-2">
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="hideUpdated"
-                          checked={filters.hideUpdated}
-                          onCheckedChange={() => handleFilterChange('hideUpdated')}
-                        />
-                        <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
+                      <div className="flex items-center justify-between space-x-2">
+                        <div className="flex items-center space-x-2">
+                          <Checkbox
+                            id="hideUpdated"
+                            checked={filters.hideUpdated}
+                            onCheckedChange={() => handleFilterChange('hideUpdated')}
+                          />
+                          <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{filterCounts.hideUpdated}</span>
                       </div>
                     </div>
                   </div>
@@ -559,3 +609,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
