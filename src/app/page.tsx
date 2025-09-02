@@ -431,8 +431,8 @@ export default function Home() {
     if (filters.hideProfileImage) applied.push({key: 'hideProfileImage', label: 'Hiding Profile Image'});
     if (filters.hideProfessionalStatement) applied.push({key: 'hideProfessionalStatement', label: 'Hiding Professional Statement'});
     if (filters.hideSearchableKeywords) applied.push({key: 'hideSearchableKeywords', label: 'Hiding Searchable Keywords'});
-    if (filters.hideUnchanged) applied.push({key: 'hideUnchanged', label: 'Hiding Unchanged Cards'});
-    if (filters.hideUpdated) applied.push({key: 'hideUpdated', label: 'Hiding Updated Cards'});
+    if (filters.hideUnchanged) applied.push({key: 'hideUnchanged', label: 'Hiding Unchanged Fields'});
+    if (filters.hideUpdated) applied.push({key: 'hideUpdated', label: 'Hiding Updated Fields'});
     return applied;
   }, [filters]);
 
@@ -517,7 +517,7 @@ export default function Home() {
                           checked={filters.hideUnchanged}
                           onCheckedChange={() => handleFilterChange('hideUnchanged')}
                         />
-                        <Label htmlFor="hideUnchanged">Hide Unchanged Cards</Label>
+                        <Label htmlFor="hideUnchanged">Hide Unchanged Fields</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -525,7 +525,7 @@ export default function Home() {
                           checked={filters.hideUpdated}
                           onCheckedChange={() => handleFilterChange('hideUpdated')}
                         />
-                        <Label htmlFor="hideUpdated">Hide Updated Cards</Label>
+                        <Label htmlFor="hideUpdated">Hide Updated Fields</Label>
                       </div>
                     </div>
                   </div>
