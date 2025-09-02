@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Provider, ProviderWithSelections, InputSchema } from '@/types';
 import AppHeader from '@/components/app-header';
 import DataUploader from '@/components/data-uploader';
@@ -36,6 +36,10 @@ export default function Home() {
   const [sortBy, setSortBy] = useState<SortByType>('name-asc');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentPage, itemsPerPage]);
 
   const handleToggleAllCards = () => {
     setAllCardsExpanded((prev) => !prev);
