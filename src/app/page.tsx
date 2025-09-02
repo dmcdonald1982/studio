@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Filter, ChevronsUpDown, ChevronsDownUp, ArrowDownAZ, X } from 'lucide-react';
+import { Filter, ArrowDownAZ, X, ChevronRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 
@@ -428,6 +428,12 @@ export default function Home() {
           />
         ) : (
           <div>
+            <div className="mb-6 flex items-center text-sm text-muted-foreground">
+                <button onClick={handleReset} className="hover:underline">Provider data input</button>
+                <ChevronRight className="h-4 w-4 mx-1" />
+                <span className="font-medium text-foreground">Provider review</span>
+            </div>
+
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
                <div>
                   <p className="text-sm text-muted-foreground">
