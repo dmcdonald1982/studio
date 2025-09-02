@@ -89,7 +89,7 @@ export default function Home() {
     const hasKeywords = (provider.data_for_review.searchable_keywords?.length ?? 0) > 0;
     if (!currentFilters.hideSearchableKeywords && hasKeywords) {
       if ((!currentFilters.hideUpdated || !isKeywordsUpdated) && (!currentFilters.hideUnchanged || isKeywordsUpdated)) {
-        return true;
+          return true;
       }
     }
 
@@ -254,8 +254,12 @@ export default function Home() {
     handleDataLoad(JSON.stringify(initialData));
   };
 
-  const handleReset = () => {
+  const handleResetData = () => {
     setProviders([]);
+    handleClearFilters();
+  };
+
+  const handleClearFilters = () => {
     setFilters({
       hideProfileImage: false,
       hideProfessionalStatement: false,
@@ -266,8 +270,8 @@ export default function Home() {
     });
     setSortBy('name-asc');
     setCurrentPage(1);
-    setItemsPerPage(10);
   };
+
 
   const handleSelectionChange = (
     providerId: string,
@@ -471,7 +475,7 @@ export default function Home() {
         ) : (
           <div>
             <div className="mb-6 flex items-center text-sm text-muted-foreground">
-                <button onClick={handleReset} className="hover:underline">Provider data input</button>
+                <button onClick={handleResetData} className="hover:underline">Provider data input</button>
                 <ChevronRight className="h-4 w-4 mx-1" />
                 <span className="font-medium text-foreground">Provider review</span>
             </div>
@@ -575,7 +579,7 @@ export default function Home() {
             </div>
 
             {appliedFilters.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex items-center flex-wrap gap-2 mb-6">
                 {appliedFilters.map((filter) => (
                   <Badge key={filter.key} variant="secondary" className="pr-1">
                     {filter.label}
@@ -589,6 +593,14 @@ export default function Home() {
                     </Button>
                   </Badge>
                 ))}
+                 <Button
+                    variant="link"
+                    size="sm"
+                    className="h-auto p-0 text-muted-foreground"
+                    onClick={handleClearFilters}
+                  >
+                    Reset
+                  </Button>
               </div>
             )}
 
