@@ -41,7 +41,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
     }
   };
 
-  const startItem = (currentPage - 1) * itemsPerPage + 1;
+  const startItem = totalItems > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0;
   const endItem = Math.min(currentPage * itemsPerPage, totalItems);
 
   return (
@@ -70,10 +70,15 @@ const PaginationControls: FC<PaginationControlsProps> = ({
               Displaying {startItem}–{endItem} of {totalItems}
             </span>
           )}
+           {totalItems === 0 && (
+            <span>
+              Displaying 0–0 of 0
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-4">
           <p className="text-sm text-muted-foreground hidden md:block">
-            Page {currentPage} of {totalPages}
+            Page {currentPage} of {totalPages > 0 ? totalPages : 1}
           </p>
           <div className="flex items-center gap-1">
             <Button
@@ -90,7 +95,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
               variant="outline"
               size="sm"
               onClick={handleNextPage}
-              disabled={currentPage === totalPages}
+              disabled={currentPage === totalPages || totalPages === 0}
               className="h-8 w-8 p-0"
             >
               <ChevronRight className="h-4 w-4" />
