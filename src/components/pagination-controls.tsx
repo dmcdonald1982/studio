@@ -84,7 +84,7 @@ const PaginationControls: FC<PaginationControlsProps> = ({
               variant="outline"
               size="sm"
               onClick={handlePrevPage}
-              disabled={currentPage === 1}
+              disabled={currentPage === 1 || totalPages === 0}
               className="h-8 w-8 p-0"
             >
               <ChevronLeft className="h-4 w-4" />
